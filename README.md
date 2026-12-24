@@ -19,7 +19,7 @@ Testado em **Windows 11**. Não foi testado em macOS nem em Linux.
 
 | O que | Para que serve | Comando no PowerShell |
 |---|---|---|
-| **Claude Code**, com assinatura do Claude (Pro, Max, Team ou Enterprise) ou créditos de API | é quem dirige a edição | `winget install Anthropic.ClaudeCode` |
+| **Claude Code**, com assinatura paga do Claude ou créditos de API (o plano gratuito não inclui o Claude Code) | é quem dirige a edição | `winget install Anthropic.ClaudeCode` |
 | **Git** | baixar e atualizar a skill | `winget install Git.Git` |
 | **Python 3.13** (testado) | o motor que corta e desenha o vídeo | `winget install Python.Python.3.13` |
 | **Node.js 22 ou mais novo** (opcional) | só para as peças animadas em HTML | `winget install OpenJS.NodeJS.LTS` |

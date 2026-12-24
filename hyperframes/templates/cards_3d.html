@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="pt-BR" data-composition-variables='[
+  {"id":"items","type":"string","label":"Cards: título;valor;nota separados por |","default":"Bueiro simples;R$ 1,2 mi;Ø 1,50 m|Bueiro duplo;R$ 1,8 mi;2 × Ø 1,20 m|Galeria celular;R$ 2,9 mi;2,0 × 2,0 m"},
+  {"id":"highlight","type":"number","label":"Card em destaque (0 = primeiro, -1 = nenhum)","default":1},
+  {"id":"badge","type":"string","label":"Selo do destaque","default":"RECOMENDADA"},
+  {"id":"kicker","type":"string","label":"Kicker","default":"ALTERNATIVAS"},
+  {"id":"highlight_at","type":"number","label":"Momento do destaque em s (-1 = automático; aceita @palavra no roteiro)","default":-1},
+  {"id":"y","type":"number","label":"Centro vertical (0-1)","default":0.52}
+]'>
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width={{W}}, height={{H}}" />
+<script src="gsap.min.js"></script>
+<link rel="stylesheet" href="theme.css" />
+<style>
+  html, body { margin: 0; background: transparent; }
+  #root { position: relative; width: {{W}}px; height: {{H}}px; overflow: hidden; }
+  #stage { position: absolute; left: 0; top: 0; width: {{BW}}px; height: {{BH}}px; transform: scale({{S}}); transform-origin: 0 0; }
+  #scene { position: absolute; left: 50%; width: 0; height: 0; perspective: 1700px; perspective-origin: 50% 40%; }
+  #rig { position: absolute; transform-style: preserve-3d; }
+  .card { position: absolute; width: 380px; height: 500px; left: -190px; top: -250px; transform-style: preserve-3d;
+          border-radius: 28px; background: linear-gradient(160deg, rgba(var(--surface-rgb), .96), rgba(var(--dark-rgb), .96));
+          border: 2px solid rgba(var(--dim-rgb), .95); box-shadow: 0 30px 60px rgba(0,0,0,.55); overflow: hidden; }
+  .card .shade { position: absolute; inset: 0; background: linear-gradient(100deg, rgba(255,255,255,.10), rgba(255,255,255,0) 45%, rgba(0,0,0,.35));
+                 pointer-events: none; }
+  .card .idx { position: absolute; left: 32px; top: 26px; font-family: var(--font-display); font-weight: 900; font-size: 120px;
+               color: rgba(var(--primary-rgb), .16); line-height: 1; }
+  .card .t { position: absolute; left: 32px; right: 28px; top: 200px; font-family: var(--font-heading); font-weight: 700; font-size: 44px; color: var(--text); line-height: 1.05; }
+  .card .n { position: absolute; left: 32px; top: 318px; font-family: var(--font-mono); font-size: 24px; color: var(--muted); letter-spacing: .06em; }
+  .card .v { position: absolute; left: 32px; bottom: 34px; font-family: var(--font-display); font-weight: 900; font-size: 64px; color: var(--text); letter-spacing: -0.02em; }
+  .card.hl { border-color: var(--primary); box-shadow: 0 0 40px rgba(var(--primary-rgb), .45), 0 30px 60px rgba(0,0,0,.55); }
+  .card.hl .v { color: var(--primary); text-shadow: 0 0 24px rgba(var(--primary-rgb), .6); }
+  /* 9:16: wide cards stacked in a column */
+  .card.wide { width: 780px; height: 330px; left: -390px; top: -165px; }
+  .card.wide .idx { left: 34px; top: 40px; font-size: 200px; }
+  .card.wide .t { left: 230px; top: 64px; right: 40px; }
+  .card.wide .n { left: 232px; top: 150px; }
+  .card.wide .v { left: 230px; bottom: 40px; }
+  .badge { position: absolute; right: 22px; top: 24px; font-family: var(--font-mono); font-weight: 700; font-size: 20px; letter-spacing: .12em;
+           background: var(--primary); color: var(--bg); padding: 8px 14px; border-radius: 999px; }
+  #kicker { position: absolute; left: 0; right: 0; text-align: center; font-size: 28px; }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="{{DURATION}}" data-width="{{W}}" data-height="{{H}}">
+  <div id="stage">
+    <div id="kicker" class="mono-label"></div>
+    <div id="scene"><div id="rig"></div></div>
+  </div>
+</div>
+<script>
+(function () {
+  const D = {{DURATION}}, BW = {{BW}}, BH = {{BH}};
+  const V = Object.assign({ items: "", highlight: -1, badge: "", kicker: "", y: 0.52, highlight_at: -1 },
+    (window.__hyperframes && window.__hyperframes.getVariables && window.__hyperframes.getVariables()) || {});
+  const land = BW > BH;
+  const items = String(V.items).split("|").filter(Boolean).map(function (s) { const p = s.split(";"); return { t: p[0] || "", v: p[1] || "", n: p[2] || "" }; });
+  const scene = document.getElementById("scene"), rig = document.getElementById("rig");
+  const nItems = Math.max(1, items.length);
+  let cy = V.y * BH;
+  if (!land) {   // 9:16: keep the whole stack inside the Reels safe band (20%..78% of the height)
+    const h = (nItems - 1) * 380 + 330;
+    cy = Math.min(Math.max(cy, 0.2 * BH + h / 2), Math.max(0.2 * BH + h / 2, 0.78 * BH - h / 2));
+  }
+  scene.style.top = cy + "px";
+  const kk = document.getElementById("kicker"); kk.textContent = V.kicker || ""; kk.style.top = (cy - (land ? 360 : 600)) + "px";
+  const n = items.length, hl = Math.round(V.highlight);
+  const cards = items.map(function (it, i) {
+    const c = document.createElement("div"); c.className = "card" + (land ? "" : " wide") + (i === hl ? " hl" : "");
+    c.innerHTML = '<div class="idx">' + String.fromCharCode(65 + i) + '</div><div class="t"></div><div class="n"></div><div class="v"></div><div class="shade"></div>';
+    c.querySelector(".t").textContent = it.t; c.querySelector(".n").textContent = it.n; c.querySelector(".v").textContent = it.v;
+    if (i === hl && V.badge) { const b = document.createElement("div"); b.className = "badge"; b.textContent = V.badge; c.appendChild(b); }
+    rig.appendChild(c); return c;
+  });
+  // final layout: an arc facing the camera (row in 16:9, tighter fan + vertical offset in 9:16)
+  function slot(i) {
+    const k = i - (n - 1) / 2;
+    return land ? { x: k * 470, y: 0, z: -Math.abs(k) * 120, ry: -k * 16, rx: 0 }
+                : { x: 0, y: k * 380, z: -Math.abs(k) * 80, ry: 0, rx: -k * 10 };
+  }
+  function build() {
+    window.__timelines = window.__timelines || {};
+    const tl = gsap.timeline({ paused: true });
+    tl.set(kk, { opacity: 0, y: 14 }, 0);
+    tl.set(rig, { rotationY: land ? -14 : -10, rotationX: 6 }, 0);
+    cards.forEach(function (c, i) { tl.set(c, { x: 0, y: 220, z: -900, rotationY: 70, rotationX: 10, opacity: 0 }, 0); });
+    tl.to(kk, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, 0.05);
+    cards.forEach(function (c, i) {
+      const s = slot(i);
+      tl.to(c, { x: s.x, y: s.y, z: s.z, rotationY: s.ry, rotationX: s.rx, opacity: 1, duration: 1.15, ease: "expo.out" }, 0.15 + i * 0.16);
+    });
+    // camera: one slow continuous orbit while the eye settles
+    tl.to(rig, { rotationY: land ? 8 : 6, rotationX: 2, duration: Math.max(1, D - 0.6), ease: "sine.inOut" }, 0.1);
+    if (hl >= 0 && hl < n) {
+      const t0 = V.highlight_at >= 0 ? V.highlight_at : 0.15 + n * 0.16 + 0.9, s = slot(hl);
+      tl.to(cards[hl], { z: s.z + (land ? 110 : 90), y: s.y - (land ? 30 : 0), rotationY: 0, rotationX: 0, duration: 0.6, ease: "back.out(1.6)" }, t0);
+      cards.forEach(function (c, i) { if (i !== hl) tl.to(c, { opacity: 0.45, duration: 0.5, ease: "power2.out" }, t0); });
+      tl.from(cards[hl].querySelector(".badge") || {}, { scale: 1.8, opacity: 0, duration: 0.35, ease: "back.out(2.2)" }, t0 + 0.25);
+    }
+    if (D > 3.2) tl.to([rig, kk], { opacity: 0, duration: 0.4, ease: "power2.in" }, D - 0.42);
+    window.__timelines.main = tl;
+  }
+  (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(build);
+})();
+</script>
+</body>
+</html>

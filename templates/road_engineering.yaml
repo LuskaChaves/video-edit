@@ -1,0 +1,25 @@
+# ROAD_ENGINEERING — agente de comunicação visual para rodovias.
+# Recebe vídeo de obra + projeto (PDF/DXF), perfil, KMZ do trecho e fotos, e transforma em motion:
+# km do trecho, sentido da pista, fluxo d'água, bueiro, sarjeta, talude, camadas, perfil.
+extends: engineering
+name: ROAD_ENGINEERING
+description: >
+  Especialização do ENGINEERING_TECH para rodovias: marcos de km, traçado a partir de KMZ, plantas e perfis
+  (PDF/DXF) animados com zoom e destaque do termo falado, seção transversal com drenagem animada.
+
+colors:
+  info: "#4FC3FF"
+  warning: "#FFC24A"
+
+hud:
+  scene_label: "TRECHO"
+
+motion:
+  scene_background: blueprint
+  max_scene: 6.0
+
+semantic:
+  extra_terms: [BR-000, SP-, rodovia, trecho, pista, faixa, sentido, acostamento, canteiro,
+                interseção, trevo, viaduto, ponte, OAE, defensa, sinalização, km, estaca, bueiro, sarjeta, talude,
+                descida d'água, dissipador, boca-de-lobo, galeria, BSTC, BDTC, BSCC, drenagem superficial,
+                drenagem profunda, pavimento, recapeamento, fresagem, duplicação]

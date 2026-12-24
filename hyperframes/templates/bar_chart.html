@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="pt-BR" data-composition-variables='[
+  {"id":"title","type":"string","label":"Título","default":"Custo por alternativa"},
+  {"id":"labels","type":"string","label":"Rótulos separados por |","default":"A · Bueiro simples|B · Bueiro duplo|C · Galeria"},
+  {"id":"values","type":"string","label":"Valores separados por |","default":"1.2|1.8|2.9"},
+  {"id":"prefix","type":"string","label":"Prefixo","default":"R$ "},
+  {"id":"suffix","type":"string","label":"Sufixo","default":" mi"},
+  {"id":"decimals","type":"number","label":"Casas decimais","default":1},
+  {"id":"highlight","type":"number","label":"Barra em destaque (0 = primeira, -1 = nenhuma)","default":1},
+  {"id":"y","type":"number","label":"Centro vertical (0-1)","default":0.5}
+]'>
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width={{W}}, height={{H}}" />
+<script src="gsap.min.js"></script>
+<link rel="stylesheet" href="theme.css" />
+<style>
+  html, body { margin: 0; background: transparent; }
+  #root { position: relative; width: {{W}}px; height: {{H}}px; overflow: hidden; }
+  #stage { position: absolute; left: 0; top: 0; width: {{BW}}px; height: {{BH}}px; transform: scale({{S}}); transform-origin: 0 0; }
+  #chart { position: absolute; left: 50%; }
+  #title { font-size: 28px; margin-bottom: 34px; }
+  svg text { font-family: var(--font-heading); }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="{{DURATION}}" data-width="{{W}}" data-height="{{H}}">
+  <div id="stage">
+    <div id="chart"><div id="title" class="mono-label"></div><svg id="svg" xmlns="http://www.w3.org/2000/svg"></svg></div>
+  </div>
+</div>
+<script>
+(function () {
+  const D = {{DURATION}}, BW = {{BW}}, BH = {{BH}};
+  const V = Object.assign({ title: "", labels: "", values: "", prefix: "", suffix: "", decimals: 0, highlight: -1, y: 0.5 },
+    (window.__hyperframes && window.__hyperframes.getVariables && window.__hyperframes.getVariables()) || {});
+  const labels = String(V.labels).split("|"), vals = String(V.values).split("|").map(Number);
+  const n = Math.min(labels.length, vals.length), mx = Math.max.apply(null, vals.slice(0, n)) * 1.12 || 1;
+  const Wc = Math.min(BW * 0.84, 1500), rowH = Math.min(130, (BH * 0.6) / Math.max(1, n)), Hc = rowH * n + 20;
+  const chart = document.getElementById("chart"); chart.style.top = (V.y * BH) + "px"; chart.style.width = Wc + "px";
+  document.getElementById("title").textContent = V.title;
+  const svg = document.getElementById("svg"); svg.setAttribute("width", Wc); svg.setAttribute("height", Hc);
+  const css = getComputedStyle(document.documentElement);
+  const P = css.getPropertyValue("--primary").trim(), M = css.getPropertyValue("--dim").trim(), T = css.getPropertyValue("--text").trim();
+  const NS = "http://www.w3.org/2000/svg", barW = Wc * 0.68, hl = Math.round(V.highlight);
+  const bars = [], nums = [];
+  function el(tag, attrs, parent) { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); (parent || svg).appendChild(e); return e; }
+  const defs = el("defs", {});
+  const f = el("filter", { id: "glow", x: "-20%", y: "-80%", width: "140%", height: "260%" }, defs);
+  el("feGaussianBlur", { stdDeviation: "8", result: "b" }, f);
+  const mg = el("feMerge", {}, f); el("feMergeNode", { in: "b" }, mg); el("feMergeNode", { in: "SourceGraphic" }, mg);
+  for (let i = 0; i < n; i++) {
+    const y = i * rowH + 10, on = i === hl;
+    el("text", { x: 0, y: y + rowH * 0.32, fill: T, "font-size": 30, "font-weight": 700 }).textContent = labels[i];
+    el("rect", { x: 0, y: y + rowH * 0.45, width: barW, height: rowH * 0.26, rx: rowH * 0.13, fill: M, opacity: 0.35 });
+    bars.push(el("rect", { x: 0, y: y + rowH * 0.45, width: 0.001, height: rowH * 0.26, rx: rowH * 0.13, fill: on || hl < 0 ? P : "#9aa59f",
+                           filter: on ? "url(#glow)" : "" }));
+    nums.push(el("text", { x: 0, y: y + rowH * 0.66, fill: on ? P : T, "font-size": 40, "font-weight": 900 }));
+  }
+  const dec = Math.max(0, Math.round(V.decimals));
+  function fmt(v) { return V.prefix + v.toLocaleString("pt-BR", { minimumFractionDigits: dec, maximumFractionDigits: dec }) + V.suffix; }
+  const prog = bars.map(function () { return { p: 0 }; });
+  function render() {
+    for (let i = 0; i < n; i++) {
+      const w = Math.max(0.001, barW * vals[i] / mx * prog[i].p);
+      bars[i].setAttribute("width", w);
+      nums[i].setAttribute("x", w + 22);
+      nums[i].textContent = fmt(vals[i] * prog[i].p);
+      nums[i].setAttribute("opacity", Math.min(1, prog[i].p * 4));
+    }
+  }
+  function build() {
+    window.__timelines = window.__timelines || {};
+    const tl = gsap.timeline({ paused: true, onUpdate: render });
+    tl.set(chart, { xPercent: -50, yPercent: -50, opacity: 0, y: 30 }, 0);
+    tl.to(chart, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, 0.05);
+    prog.forEach(function (o, i) { tl.fromTo(o, { p: 0 }, { p: 1, duration: 1.1, ease: "expo.out", onUpdate: render }, 0.3 + i * 0.18); });
+    if (D > 3) tl.to(chart, { opacity: 0, y: -24, duration: 0.35, ease: "power2.in" }, D - 0.37);
+    window.__timelines.main = tl;
+    render();
+  }
+  (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(build);
+})();
+</script>
+</body>
+</html>

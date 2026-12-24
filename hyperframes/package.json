@@ -1,0 +1,10 @@
+{
+  "name": "video-edit-hyperframes",
+  "private": true,
+  "description": "HyperFrames renderer for the /video-edit skill (HTML + GSAP motion pieces composited by the Python engine)",
+  "license": "MIT",
+  "dependencies": {
+    "gsap": "3.14.2",
+    "hyperframes": "0.8.149"
+  }
+}

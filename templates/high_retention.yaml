@@ -1,0 +1,35 @@
+# HIGH_RETENTION — máximo de estímulo por segundo sem perder a clareza.
+extends: tech_motion
+name: HIGH_RETENTION
+description: >
+  Cortes rápidos, punch-ins frequentes, legendas word-pop grandes no centro, hero words recorrentes,
+  SFX mais presentes e transições com energia. Use para ganchos e conteúdos de alcance.
+
+colors:
+  primary: "#7CFF3F"
+
+captions:
+  mode: word_pop
+  size: 84
+  max_words: 3
+
+camera:
+  framing_levels: [1.0, 1.12, 1.24]
+  punch: {scale: 1.1, dur: 0.12, ease: expo_out}
+  emphasis_bump: {scale: 1.05, dur: 0.3}
+
+transitions:
+  allowed: [cut, whip, zoom_blur, directional_blur, light_sweep, mask_wipe, iris, tape_wipe, flash, glitch]
+  max_per_10s: 3.5
+
+pacing:
+  default: fast
+
+motion:
+  layout: full
+  speaker_pip: true
+  hero_max_per_30s: 5
+
+sfx:
+  density: 1.3
+  max_per_10s: 12

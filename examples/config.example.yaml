@@ -1,0 +1,33 @@
+# Exemplo de configuração de projeto para:
+#   python scripts/video_edit.py --config examples/config.example.yaml --stage preview
+# Qualquer flag passada na linha de comando tem prioridade sobre este arquivo.
+
+input: examples/test_input/bruto_drenagem.mp4
+project: drenagem_br000
+style: engineering            # tech_motion | engineering | road_engineering | cinematic | corporate | high_retention
+
+assets:                       # B-roll, fotos, screenshots, PDFs, KMZ/KML, DXF, músicas, scripts
+  - examples/test_input/assets
+
+language: pt
+whisper_model: small          # tiny | base | small | medium | large-v3
+
+parameters:                   # mesmos campos de edit_plan.json -> parameters
+  pacing: fast                # calm | normal | fast | aggressive
+  cut_intensity: 1.0
+  zoom_intensity: 1.1
+  text_density: 1.0
+  sfx_density: 1.0
+  motion_density: 1.0
+  caption_mode: karaoke_box   # kinetic_phrase | word_pop | karaoke_box | minimal | none
+  layout: split               # auto | full | split
+  hook_strategy: keep         # keep | cold_open
+  target_duration: 60         # segundos (opcional)
+
+theme_overrides:              # qualquer token do theme.yaml
+  colors:
+    primary: "#5BFF4A"        # o verde neon é configurável
+  hud:
+    scene_label: "BR-000"
+  music:
+    gain_db: -11

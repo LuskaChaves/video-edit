@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="pt-BR" data-composition-variables='[
+  {"id":"value","type":"number","label":"Valor","default":3.1},
+  {"id":"decimals","type":"number","label":"Casas decimais","default":1},
+  {"id":"prefix","type":"string","label":"Prefixo","default":""},
+  {"id":"suffix","type":"string","label":"Sufixo","default":" m³/s"},
+  {"id":"label","type":"string","label":"Rótulo","default":"VAZÃO DE PROJETO"},
+  {"id":"delta","type":"string","label":"Selo (opcional)","default":""},
+  {"id":"delta_negative","type":"boolean","label":"Selo vermelho","default":false},
+  {"id":"y","type":"number","label":"Centro vertical (0-1)","default":0.5}
+]'>
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width={{W}}, height={{H}}" />
+<script src="gsap.min.js"></script>
+<link rel="stylesheet" href="theme.css" />
+<style>
+  html, body { margin: 0; background: transparent; }
+  #root { position: relative; width: {{W}}px; height: {{H}}px; overflow: hidden; }
+  #stage { position: absolute; left: 0; top: 0; width: {{BW}}px; height: {{BH}}px; transform: scale({{S}}); transform-origin: 0 0; }
+  #card { position: absolute; left: 50%; padding: 46px 64px 40px; min-width: 520px; }
+  #label { font-size: 26px; margin-bottom: 18px; }
+  #num { display: flex; align-items: flex-end; font-family: var(--font-display); font-weight: 900; font-size: 168px; line-height: 1;
+         color: var(--text); letter-spacing: -0.03em; }
+  .col { display: inline-block; height: 1em; overflow: hidden; position: relative; }
+  .strip { display: flex; flex-direction: column; }
+  .strip span { height: 1em; display: block; text-align: center; }
+  .static { display: inline-block; }
+  .accent { color: var(--primary); text-shadow: 0 0 22px rgba(var(--primary-rgb), .55); }
+  .unit { font-size: .42em; margin: 0 0 .16em .12em; color: var(--muted); font-weight: 700; letter-spacing: 0; }
+  #delta { position: absolute; right: -26px; top: -30px; font-family: var(--font-mono); font-weight: 700; font-size: 30px;
+           padding: 12px 22px; border-radius: 999px; background: var(--primary); color: var(--bg); box-shadow: 0 0 30px rgba(var(--primary-rgb), .6); }
+  #delta.neg { background: var(--negative); color: #fff; box-shadow: 0 0 30px rgba(var(--negative-rgb), .6); }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="{{DURATION}}" data-width="{{W}}" data-height="{{H}}">
+  <div id="stage">
+    <div id="card" class="glass">
+      <div id="label" class="mono-label"></div>
+      <div id="num"></div>
+      <div id="delta"></div>
+    </div>
+  </div>
+</div>
+<script>
+(function () {
+  const D = {{DURATION}};
+  const V = Object.assign({ value: 0, decimals: 0, prefix: "", suffix: "", label: "", delta: "", delta_negative: false, y: 0.5 },
+    (window.__hyperframes && window.__hyperframes.getVariables && window.__hyperframes.getVariables()) || {});
+  const card = document.getElementById("card");
+  card.style.top = (V.y * {{BH}}) + "px";
+  document.getElementById("label").textContent = V.label;
+  const delta = document.getElementById("delta");
+  delta.textContent = V.delta || "";
+  delta.style.display = V.delta ? "block" : "none";
+  if (V.delta_negative) delta.className = "neg";
+  // format with pt-BR separators, then one rolling column per digit
+  const dec = Math.max(0, Math.round(V.decimals));
+  const txt = Number(V.value).toLocaleString("pt-BR", { minimumFractionDigits: dec, maximumFractionDigits: dec });
+  const num = document.getElementById("num");
+  if (V.prefix) { const s = document.createElement("span"); s.className = "static unit"; s.textContent = V.prefix; num.appendChild(s); }
+  const cols = [];
+  for (const ch of txt) {
+    if (/[0-9]/.test(ch)) {
+      const col = document.createElement("span"); col.className = "col accent";
+      const strip = document.createElement("span"); strip.className = "strip";
+      for (let r = 0; r < 2; r++) for (let d = 0; d < 10; d++) { const s = document.createElement("span"); s.textContent = d; strip.appendChild(s); }
+      col.appendChild(strip); num.appendChild(col); cols.push({ strip: strip, digit: +ch });
+    } else {
+      const s = document.createElement("span"); s.className = "static accent"; s.textContent = ch; num.appendChild(s);
+    }
+  }
+  if (V.suffix) { const s = document.createElement("span"); s.className = "static unit"; s.textContent = V.suffix; num.appendChild(s); }
+
+  function build() {
+    window.__timelines = window.__timelines || {};
+    const tl = gsap.timeline({ paused: true });
+    tl.set("#card", { xPercent: -50, yPercent: -50, opacity: 0, y: 40, scale: 0.92, filter: "blur(10px)" }, 0);
+    tl.set("#label", { opacity: 0, x: -16 }, 0);
+    tl.set(delta, { scale: 1.7, rotate: -10, opacity: 0 }, 0);
+    cols.forEach(function (c) { tl.set(c.strip, { yPercent: 0 }, 0); });
+    tl.to("#card", { opacity: 1, y: 0, scale: 1, filter: "blur(0px)", duration: 0.6, ease: "expo.out" }, 0.05);
+    tl.to("#label", { opacity: 1, x: 0, duration: 0.5, ease: "power3.out" }, 0.25);
+    // odometer: each column rolls through a full turn and lands on its digit; later columns land later
+    cols.forEach(function (c, i) {
+      const target = (10 + c.digit) / 20 * 100;     // land in the second copy of 0-9
+      tl.to(c.strip, { yPercent: -target, duration: 1.3 + i * 0.12, ease: "power4.out" }, 0.3);
+    });
+    const land = 0.3 + 1.3 + cols.length * 0.12;
+    if (V.delta) tl.to(delta, { scale: 1, rotate: -6, opacity: 1, duration: 0.35, ease: "back.out(2.4)" }, land + 0.1);
+    const idle = D - land - 0.8;
+    if (idle > 0.4) tl.to("#card", { y: -8, duration: idle, ease: "sine.inOut" }, land + 0.3);
+    if (D > 2.8) tl.to("#card", { opacity: 0, y: -40, filter: "blur(8px)", duration: 0.35, ease: "power2.in" }, D - 0.37);
+    window.__timelines.main = tl;
+  }
+  (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(build);
+})();
+</script>
+</body>
+</html>

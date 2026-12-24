@@ -1,0 +1,75 @@
+# CORPORATE — institucional: limpo, legível, sem excessos.
+name: CORPORATE
+description: >
+  Paleta navy + azul, sem glow forte nem HUD, legendas minimalistas, transições discretas,
+  SFX raros e suaves. Para comunicados, relatórios, apresentações de resultados e institucionais.
+
+colors:
+  background: "#0B1220"
+  dark: "#0F172A"
+  surface: "#111C33"
+  surface_alpha: 0.86
+  primary: "#3B82F6"
+  primary_deep: "#1D4ED8"
+  secondary: "#1E3A8A"
+  text: "#FFFFFF"
+  muted: "#CBD5E1"
+  dim: "#64748B"
+  grid: "#1E293B"
+  fog: "#132042"
+
+glow:
+  enabled: true
+  layers: [[4, 0.35], [14, 0.18]]
+  keyword: 0.3
+  ui: 0.25
+  hero: 0.3
+
+captions:
+  mode: minimal
+  size: 60
+  ghost_upcoming: false
+
+camera:
+  framing_levels: [1.0, 1.05, 1.1]
+  punch: {scale: 1.04, dur: 0.22, ease: smooth}
+  motion_blur: false
+
+transitions:
+  allowed: [cut, blur_dissolve, mask_wipe, match_cut]
+  by_role_change:
+    "hook>*": blur_dissolve
+    "*>motion": mask_wipe
+    "motion>*": blur_dissolve
+    "*>cta": blur_dissolve
+    "*>broll": blur_dissolve
+  max_per_10s: 1.2
+
+grade:
+  preset: neutral
+  contrast: 1.03
+  saturation: 1.0
+  lift: [0, 0, 0]
+  gain: [1, 1, 1]
+  vignette: 0.12
+  grain: 0.0
+
+hud:
+  enabled: false
+
+pacing:
+  default: calm
+
+motion:
+  layout: full
+  scene_background: gradient
+  particles: false
+  hero_max_per_30s: 1
+
+sfx:
+  density: 0.45
+  gains_db: {whoosh: -22, swish: -24, click: -26, pop: -24, impact: -18, chime: -20}
+
+music:
+  gain_db: -13
+  duck_db: -9

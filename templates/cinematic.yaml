@@ -1,0 +1,77 @@
+# CINEMATIC — narrativo, elegante, menos interface e mais luz/cor/tipografia de título.
+name: CINEMATIC
+description: >
+  Ritmo mais calmo, grade teal & orange, títulos com tracking, transições suaves (blur dissolve,
+  light sweep), pouco HUD, glow quente e discreto, grão de filme.
+
+colors:
+  background: "#070707"
+  dark: "#0C0B0A"
+  surface: "#14110D"
+  primary: "#E9C46A"
+  primary_deep: "#B07D2C"
+  secondary: "#3A2E1A"
+  text: "#F4EFE6"
+  muted: "#C9C0B2"
+  dim: "#6D655A"
+  grid: "#2A241A"
+  fog: "#241B10"
+
+typography:
+  fonts:
+    display: ["PlayfairDisplay-Black", "georgiab", "SitkaVF:Bold", "DejaVuSerif-Bold"]
+    heading: ["SFPRODISPLAYMEDIUM", "seguisb", "segoeui", "arial"]
+  tracking:
+    hero: 0.04
+    headline: 0.0
+
+glow:
+  layers: [[8, 0.5], [26, 0.3]]
+  keyword: 0.6
+  hero: 0.5
+
+captions:
+  mode: minimal
+  size: 60
+
+camera:
+  framing_levels: [1.0, 1.06, 1.12]
+  slow_push: 0.05
+
+transitions:
+  allowed: [cut, blur_dissolve, light_sweep, iris, mask_wipe, match_cut]
+  by_role_change:
+    "hook>*": light_sweep
+    "*>motion": blur_dissolve
+    "motion>*": blur_dissolve
+    "*>cta": iris
+    "*>broll": blur_dissolve
+  max_per_10s: 1.5
+
+grade:
+  preset: teal_orange
+  contrast: 1.12
+  saturation: 0.92
+  lift: [0.0, 0.008, 0.016]
+  gain: [1.04, 1.0, 0.93]
+  vignette: 0.42
+  grain: 0.045
+
+hud:
+  enabled: false
+
+pacing:
+  default: calm
+
+motion:
+  layout: full
+  scene_background: gradient
+  particles: true
+  hero_max_per_30s: 2
+
+sfx:
+  density: 0.7
+
+music:
+  gain_db: -9
+  duck_db: -11

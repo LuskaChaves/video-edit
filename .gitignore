@@ -1,0 +1,23 @@
+# seus vídeos e projetos nunca vão para o repositório
+output/
+temp/
+*.mp4
+*.mov
+*.mkv
+*.avi
+*.webm
+*.m4v
+*.wav
+*.mp3
+*.m4a
+!assets/sfx/*.wav
+!examples/test_input/assets/*.mp4
+# trilhas (geradas pela skill ou suas) e logos que você adicionar
+assets/music/
+assets/logos/*.png
+# caches
+__pycache__/
+*.pyc
+.pytest_cache/
+*.bak*
+.venv/

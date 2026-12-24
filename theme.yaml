@@ -1,0 +1,294 @@
+# =====================================================================
+#  TECH_MOTION — Design System base
+#  Estilo tech motion (fundo escuro, verde neon)
+#  Unidades de tamanho: px @ 1080 de largura (a engine escala para 720p etc.)
+#  Perfis em templates/*.yaml herdam este arquivo e sobrescrevem chaves.
+# =====================================================================
+name: TECH_MOTION
+version: 1
+description: Dark UI + verde neon, tipografia cinética palavra-a-palavra, HUD, cards e visualização de dados.
+
+format:
+  name: vertical            # vertical (9:16) | landscape (16:9) | square (1:1) | portrait (4:5) — ver `formats:` no fim
+  width: 1080
+  height: 1920
+  fps: 30                   # 30 ou 60 (--fps 60): motion graphics e câmera virtual ficam mais fluidos
+  aspect: "9:16"
+  preview: {width: 720, height: 1280}
+
+# ---------------------------------------------------------------- cores
+# O verde é configurável: --primary "#00FFA3" ou theme_overrides.colors.primary
+colors:
+  background: "#050505"
+  dark: "#0A0A0A"
+  surface: "#0B120E"        # base dos cards (com surface_alpha)
+  surface_alpha: 0.74
+  primary: "#5BFF4A"        # verde neon (amostrado da referência, hue ~107°)
+  primary_deep: "#1DB33A"   # fim de gradiente / sombras do primário
+  secondary: "#0E3B1C"      # verde escuro
+  text: "#FFFFFF"
+  muted: "#B7C2BB"          # cinza claro
+  dim: "#5D6A62"
+  negative: "#FF4B3E"       # SOMENTE para negação/problema (riscos, X)
+  warning: "#FFB547"
+  info: "#7FD8FF"
+  grid: "#1C3826"
+  fog: "#0F2A1A"            # névoa radial do fundo das motion scenes
+
+# ---------------------------------------------------------------- tipografia
+typography:
+  # Cada papel tem uma cadeia de fallback. Coloque Inter / Space Grotesk /
+  # JetBrains Mono (OFL) em assets/fonts/ para o visual ideal.
+  fonts:
+    display:   ["Inter-Black", "InterDisplay-Black", "SpaceGrotesk-Bold", "seguibl", "SFPRODISPLAYBOLD", "ariblk", "DejaVuSans-Bold", "Arial Black"]
+    heading:   ["Inter-Bold", "InterDisplay-Bold", "SFPRODISPLAYBOLD", "segoeuib", "arialbd", "DejaVuSans-Bold", "Arial Bold"]
+    body:      ["Inter-Medium", "SFPRODISPLAYMEDIUM", "seguisb", "segoeui", "arial", "DejaVuSans", "Arial"]
+    mono:      ["JetBrainsMono-Medium", "JetBrainsMono-Regular", "CascadiaMono", "consola", "DejaVuSansMono", "Menlo", "Courier New"]
+    mono_bold: ["JetBrainsMono-Bold", "consolab", "DejaVuSansMono-Bold", "Menlo", "Courier New"]
+    light:     ["Inter-Light", "segoeuil", "SFPRODISPLAYLIGHT", "arial", "DejaVuSans"]
+    condensed: ["bahnschrift:Bold SemiCondensed", "ARIALNB", "DejaVuSansCondensed-Bold"]
+  sizes:            # px @1080w
+    hero: 200
+    h1: 96
+    h2: 72
+    headline: 76    # palavras da headline cinética
+    caption: 68
+    body: 40
+    label: 22
+    micro: 18
+  tracking:         # fração do tamanho (em)
+    hero: -0.035
+    headline: -0.025
+    caption: -0.015
+    label: 0.16
+    mono: 0.02
+  line_height: 1.06
+
+# ---------------------------------------------------------------- espaçamento / layout
+spacing:
+  unit: 8
+  margin: 64
+  gutter: 24
+  card_padding: 30
+  radius: {card: 30, box: 18, chip: 999}
+  stroke: {hairline: 1.6, thin: 2.6, regular: 4.0, bold: 7.0}
+  safe_zone:        # fração do frame — UI do Instagram Reels / TikTok / Shorts
+    top: 0.11
+    bottom: 0.21
+    left: 0.06
+    right: 0.13
+  layout_slots:     # faixas verticais usadas pelo planner (fração da altura)
+    top:    [0.13, 0.33]
+    middle: [0.34, 0.62]
+    lower:  [0.60, 0.77]
+
+# ---------------------------------------------------------------- posições do planner (fração do quadro)
+layout:
+  center_x: 0.47        # centro óptico: desvia da coluna de botões do Reels à direita
+  title_y: 0.215        # legenda/headline durante motion scenes
+  scene_y: 0.48         # centro dos elementos de uma motion scene
+  scene_y_split: 0.34   # idem no layout split (painel de motion em cima)
+  caption_y: 0.70       # legenda sobre o vídeo (rosto na metade de cima)
+  caption_y_alt: 0.25   # legenda quando o rosto está embaixo
+  caption_y_split: 0.595
+  accent_y: 0.20        # contador/chip/logo sobre o vídeo
+  hero_y: 0.42
+  side_text: false      # 16:9: põe destaques no lado livre do quadro (oposto ao rosto)
+
+shadows:
+  text: {offset: [0, 6], blur: 18, opacity: 0.55, color: "#000000"}
+  card: {offset: [0, 20], blur: 44, opacity: 0.65, color: "#000000"}
+
+glow:
+  enabled: true
+  layers:           # [raio px@1080, intensidade]
+    - [5, 0.80]
+    - [16, 0.55]
+    - [44, 0.32]
+  keyword: 1.0      # multiplicador para palavras-chave
+  ui: 0.75          # bordas de cards, linhas, círculos
+  hero: 0.9
+
+# ---------------------------------------------------------------- animação
+animation:
+  durations: {micro: 0.12, fast: 0.2, base: 0.34, slow: 0.6, scene: 0.8}
+  easing:
+    enter: smooth     # cubic-bezier(.16,1,.3,1) — família expo-out (visível no graph editor da referência)
+    exit: cubic_in
+    move: swift       # cubic-bezier(.55,0,.1,1)
+    pop: back_out
+    camera: smooth
+  stagger: {word: 0.06, letter: 0.022, item: 0.12}
+  word_reveal: blur_sharp
+  blur_in_px: 18
+  rise_px: 26
+  overshoot: 1.06
+
+# ---------------------------------------------------------------- transições
+transitions:
+  default: cut
+  allowed: [cut, whip, zoom_blur, directional_blur, light_sweep, mask_wipe, iris, tape_wipe, flash, blur_dissolve, match_cut]
+  durations: {whip: 0.24, zoom_blur: 0.32, directional_blur: 0.26, light_sweep: 0.5, mask_wipe: 0.42, iris: 0.5,
+              tape_wipe: 0.7, flash: 0.16, blur_dissolve: 0.4, glitch: 0.2, match_cut: 0.0, cut: 0.0}
+  by_role_change:   # função narrativa -> transição (o planner usa isso)
+    "hook>context": zoom_blur
+    "hook>*": zoom_blur
+    "context>problem": whip
+    "problem>explanation": light_sweep
+    "explanation>example": whip
+    "example>proof": mask_wipe
+    "proof>result": light_sweep
+    "*>cta": iris
+    "*>motion": light_sweep
+    "motion>*": zoom_blur
+    "*>broll": directional_blur
+    "broll>*": whip
+  max_per_10s: 2.5
+  min_spacing: {calm: 4.0, normal: 2.2, fast: 1.4, aggressive: 0.9}   # s entre transições não-corte
+
+# ---------------------------------------------------------------- câmera virtual
+camera:
+  framing_levels: [1.0, 1.09, 1.17]   # wide / medium / close (mascara jump cuts)
+  punch: {scale: 1.08, dur: 0.16, ease: expo_out}
+  emphasis_bump: {scale: 1.035, dur: 0.38}
+  slow_push: 0.035
+  motion_blur: true
+  max_zoom: 1.35
+  handheld: 0.0
+
+# ---------------------------------------------------------------- color grading
+grade:
+  preset: tech_dark
+  exposure_auto: true
+  wb_auto: 0.5
+  contrast: 1.08
+  saturation: 0.86
+  lift: [0.000, 0.010, 0.006]   # sombras puxadas para verde-petróleo
+  gamma: [1.0, 0.99, 1.0]
+  gain: [0.99, 1.0, 0.98]
+  vignette: 0.30
+  grain: 0.032
+
+# ---------------------------------------------------------------- HUD
+hud:
+  enabled: true
+  scene_label: "MOTION"     # canto sup. esq. "MOTION / 001"
+  show_timecode: true
+  corner_marks: true
+  opacity: 0.72
+
+# ---------------------------------------------------------------- legendas
+captions:
+  mode: kinetic_phrase      # kinetic_phrase | word_pop | karaoke_box | minimal | none
+  max_words: 6
+  max_chars_line: 17
+  lines: 2
+  ghost_upcoming: true
+  size: 70
+  position: auto            # auto = evita o rosto; ou top | middle | lower
+  background: false
+
+# ---------------------------------------------------------------- sound design
+sfx:
+  density: 1.0
+  min_gap: 0.30
+  max_per_10s: 9
+  gains_db: {impact: -9, bass_hit: -10, whoosh: -15, swish: -17, riser: -16, hit: -12, click: -21, pop: -18,
+             beep: -22, ui_tick: -25, glitch: -19, chime: -16, typing: -25, reverse: -16}
+  priority: {impact: 10, bass_hit: 9, riser: 8, whoosh: 7, chime: 7, swish: 6, hit: 6, glitch: 5, pop: 4,
+             beep: 3, click: 3, typing: 2, ui_tick: 1, reverse: 6}
+  events:
+    transition: whoosh
+    hero_in: impact
+    scene_in: swish
+    keyword: pop
+    ui_in: click
+    counter: beep
+    typing: typing
+    cta: chime
+    pre_hero: riser
+    strike: glitch
+
+music:
+  enabled: true
+  track: auto               # auto | caminho | none
+  gain_db: -10             # nível da música nas pausas, relativo à voz (dB)
+  duck_db: -10             # redução extra enquanto há fala
+  attack: 0.06
+  release: 0.45
+  fade_in: 0.5
+  fade_out: 1.2
+  beat_sync: true
+  beat_tolerance: 0.09
+  style: tech_pulse
+
+audio:
+  loudness_target: -14
+  true_peak: -1.0
+  voice_chain: "highpass=f=75,afftdn=nf=-30,acompressor=threshold=-20dB:ratio=2.5:attack=8:release=120:makeup=2,equalizer=f=3200:t=q:w=1.2:g=2.5,equalizer=f=230:t=q:w=1:g=-1.5"
+  crossfade_ms: 12
+
+# ---------------------------------------------------------------- ritmo
+pacing:
+  default: normal
+  levels:
+    calm:       {max_gap: 0.50, pad: 0.10, max_shot: 6.0, min_shot: 1.8, punch_rate: 0.25, motion_density: 0.28, text_density: 0.70, sfx_density: 0.55, transition_rate: 0.40, zoom: 0.7}
+    normal:     {max_gap: 0.28, pad: 0.07, max_shot: 3.6, min_shot: 1.1, punch_rate: 0.50, motion_density: 0.45, text_density: 1.00, sfx_density: 1.00, transition_rate: 0.60, zoom: 1.0}
+    fast:       {max_gap: 0.17, pad: 0.05, max_shot: 2.4, min_shot: 0.8, punch_rate: 0.70, motion_density: 0.55, text_density: 1.15, sfx_density: 1.20, transition_rate: 0.80, zoom: 1.15}
+    aggressive: {max_gap: 0.10, pad: 0.04, max_shot: 1.6, min_shot: 0.6, punch_rate: 0.90, motion_density: 0.62, text_density: 1.30, sfx_density: 1.40, transition_rate: 1.00, zoom: 1.3}
+
+# ---------------------------------------------------------------- motion scenes
+motion:
+  scene_background: dark_grid   # dark_grid | blueprint | gradient | blur_source
+  speaker_pip: false
+  layout: full                # full | split (motion em cima, apresentador embaixo)
+  split_ratio: 0.56           # fração do quadro ocupada pelo painel de motion
+  split_dir: vertical         # vertical = empilhado (9:16) | horizontal = lado a lado (16:9)
+  pip: {w: 0.34, aspect: 1.25, corner: bottom_left}   # apresentador em janela sobre a motion scene
+  min_scene: 1.6
+  max_scene: 4.8
+  hero_max_per_30s: 3
+  particles: true
+
+# ---------------------------------------------------------------- marca do criador (card final, logo)
+brand:
+  handle: null              # ex.: "@seu.perfil" -> CTA "segue" vira end_card com o perfil
+  tagline: null             # ex.: "ENGENHARIA · DADOS · IA"
+  logo: null                # nome de ferramenta/marca (assets/logos) ou caminho de PNG/SVG
+  avatar: null              # foto (PNG/JPG) para o card final
+  button: seguir
+
+# ---------------------------------------------------------------- formatos de saída
+# Escolha com --format (vertical | landscape | square | portrait). Cada formato sobrescreve só o que muda:
+# resolução, área segura, faixas de layout, legendas e o layout split/PiP. Tamanhos em px são relativos
+# ao lado MENOR do quadro (1080), então tipografia e cards mantêm a mesma escala em 9:16 e 16:9.
+formats:
+  vertical: {}
+  landscape:
+    format: {name: landscape, width: 1920, height: 1080, aspect: "16:9", preview: {width: 1280, height: 720}}
+    spacing:
+      safe_zone: {top: 0.07, bottom: 0.09, left: 0.05, right: 0.05}   # title-safe (YouTube/TV/apresentação)
+      layout_slots: {top: [0.10, 0.30], middle: [0.28, 0.72], lower: [0.68, 0.88]}
+    layout: {center_x: 0.5, title_y: 0.15, scene_y: 0.52, scene_y_split: 0.5, caption_y: 0.86, caption_y_alt: 0.86,
+             caption_y_split: 0.86, caption_y_motion: 0.87, accent_y: 0.24, hero_y: 0.45, side_text: true}
+    captions: {size: 56, max_words: 8, max_chars_line: 30, lines: 1}
+    motion: {split_ratio: 0.58, split_dir: horizontal, layout: split, pip: {w: 0.22, aspect: 0.8, corner: bottom_right}}
+    camera: {framing_levels: [1.0, 1.07, 1.14]}
+  square:
+    format: {name: square, width: 1080, height: 1080, aspect: "1:1", preview: {width: 720, height: 720}}
+    spacing:
+      safe_zone: {top: 0.07, bottom: 0.10, left: 0.06, right: 0.06}
+      layout_slots: {top: [0.10, 0.30], middle: [0.30, 0.68], lower: [0.66, 0.86]}
+    layout: {center_x: 0.5, title_y: 0.16, scene_y: 0.52, scene_y_split: 0.4, caption_y: 0.84, caption_y_alt: 0.18,
+             caption_y_split: 0.84, caption_y_motion: 0.86, accent_y: 0.2, hero_y: 0.42, side_text: false}
+    captions: {size: 60, max_words: 6}
+    motion: {split_ratio: 0.55, split_dir: horizontal}
+  portrait:
+    format: {name: portrait, width: 1080, height: 1350, aspect: "4:5", preview: {width: 720, height: 900}}
+    spacing:
+      safe_zone: {top: 0.07, bottom: 0.12, left: 0.06, right: 0.08}
+      layout_slots: {top: [0.10, 0.30], middle: [0.30, 0.64], lower: [0.62, 0.84]}
+    layout: {center_x: 0.48, title_y: 0.17, scene_y: 0.5, scene_y_split: 0.32, caption_y: 0.76, caption_y_alt: 0.2,
+             caption_y_split: 0.6, accent_y: 0.18, hero_y: 0.4, side_text: false}
+    captions: {size: 64}
+

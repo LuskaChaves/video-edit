@@ -1,0 +1,50 @@
+# ENGINEERING_TECH — tecnologia aplicada à engenharia (rodovias, infraestrutura, geotecnia,
+# drenagem, pavimentação, topografia, projetos, AutoCAD/Civil 3D, BIM, dados, Python).
+extends: tech_motion
+name: ENGINEERING_TECH
+description: >
+  Mesmo DNA do TECH_MOTION com vocabulário visual de engenharia: fundo blueprint, labels de
+  prancha (mono, cotas, estacas), seções transversais, perfis, camadas, marcos de km, fluxos.
+  Layout dividido (motion em cima, engenheiro embaixo) para vídeos explicativos com rosto.
+
+colors:
+  primary: "#5BFF4A"
+  secondary: "#0E3B1C"
+  warning: "#FFB547"        # sinalização de obra / alerta
+  info: "#5CC8FF"           # água / drenagem
+  grid: "#173524"
+  accent_box: "#5BFF4A"     # caixa da palavra ativa nas legendas karaoke
+
+typography:
+  fonts:
+    condensed: ["bahnschrift:Bold SemiCondensed", "ARIALNB", "DejaVuSansCondensed-Bold"]
+  tracking:
+    label: 0.2
+
+captions:
+  mode: karaoke_box
+  size: 64
+  max_words: 4
+
+motion:
+  layout: split             # cai para 'full' automaticamente se o vídeo não tiver rosto
+  split_ratio: 0.56
+  scene_background: blueprint
+  speaker_pip: false
+  min_scene: 2.0
+  max_scene: 5.5
+
+hud:
+  enabled: true
+  scene_label: "ENG"
+
+semantic:
+  extra_terms: [drenagem, sarjeta, bueiro, galeria, BSTC, BDTC, meio-fio, dissipador, descida, valeta, dreno,
+                pavimento, pavimentação, CBUQ, base, sub-base, subleito, CBR, compactação, terraplenagem, corte, aterro,
+                talude, geotecnia, sondagem, SPT, contenção, gabião, arrimo, greide, perfil, seção, superelevação,
+                topografia, levantamento, GNSS, RTK, drone, nuvem de pontos, ortofoto, AutoCAD, Civil 3D, Revit, BIM,
+                InfraWorks, Dynamo, Python, QGIS, DNIT, ABNT, rodovia, acostamento, estaca, quilômetro]
+  whisper_prompt: >
+    Engenharia rodoviária: drenagem, sarjeta, bueiro, galeria, meio-fio, pavimento, CBUQ, base, sub-base, subleito,
+    CBR, terraplenagem, corte e aterro, talude, geotecnia, greide, perfil longitudinal, seção transversal,
+    topografia, GNSS RTK, drone, AutoCAD, Civil 3D, BIM, Python, DNIT, BR-000, km.

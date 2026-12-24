@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="pt-BR" data-composition-variables='[
+  {"id":"name","type":"string","label":"Nome","default":"Seu Nome"},
+  {"id":"role","type":"string","label":"Função","default":"Engenharia rodoviária"},
+  {"id":"tag","type":"string","label":"Etiqueta (opcional)","default":"DRENAGEM · BR-000"},
+  {"id":"y","type":"number","label":"Base (0-1)","default":0.7},
+  {"id":"x","type":"number","label":"Esquerda (0-1)","default":0.07}
+]'>
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width={{W}}, height={{H}}" />
+<script src="gsap.min.js"></script>
+<link rel="stylesheet" href="theme.css" />
+<style>
+  html, body { margin: 0; background: transparent; }
+  #root { position: relative; width: {{W}}px; height: {{H}}px; overflow: hidden; }
+  #stage { position: absolute; left: 0; top: 0; width: {{BW}}px; height: {{BH}}px; transform: scale({{S}}); transform-origin: 0 0; }
+  #lt { position: absolute; display: flex; align-items: stretch; gap: 22px; }
+  #bar { width: 9px; border-radius: 5px; background: var(--primary); box-shadow: 0 0 20px rgba(var(--primary-rgb), .8); transform-origin: 50% 100%; }
+  #panel { padding: 22px 34px 24px 28px; border-radius: var(--radius-box); background: rgba(var(--surface-rgb), .82);
+           border: 1.5px solid rgba(var(--dim-rgb), .9); box-shadow: 0 18px 40px rgba(0,0,0,.5); overflow: hidden; }
+  .mask { overflow: hidden; display: block; }
+  #name { display: block; font-family: var(--font-display); font-weight: 900; font-size: 64px; color: var(--text); letter-spacing: -0.02em; line-height: 1.05; }
+  #role { display: block; font-family: var(--font-body); font-weight: 500; font-size: 34px; color: var(--muted); margin-top: 6px; }
+  #tag { display: inline-block; margin-top: 16px; font-family: var(--font-mono); font-size: 22px; letter-spacing: .16em; color: var(--primary);
+         border: 1.5px solid rgba(var(--primary-rgb), .7); border-radius: 999px; padding: 6px 16px; }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="{{DURATION}}" data-width="{{W}}" data-height="{{H}}">
+  <div id="stage">
+    <div id="lt">
+      <div id="bar"></div>
+      <div id="panel">
+        <span class="mask"><span id="name"></span></span>
+        <span class="mask"><span id="role"></span></span>
+        <span id="tag"></span>
+      </div>
+    </div>
+  </div>
+</div>
+<script>
+(function () {
+  const D = {{DURATION}};
+  const V = Object.assign({ name: "", role: "", tag: "", y: 0.7, x: 0.07 },
+    (window.__hyperframes && window.__hyperframes.getVariables && window.__hyperframes.getVariables()) || {});
+  const lt = document.getElementById("lt");
+  lt.style.left = (V.x * {{BW}}) + "px";
+  lt.style.bottom = ((1 - V.y) * {{BH}}) + "px";
+  document.getElementById("name").textContent = V.name;
+  document.getElementById("role").textContent = V.role;
+  const tag = document.getElementById("tag");
+  tag.textContent = V.tag || "";
+  tag.style.display = V.tag ? "inline-block" : "none";
+
+  function build() {
+    window.__timelines = window.__timelines || {};
+    const tl = gsap.timeline({ paused: true });
+    tl.set("#bar", { scaleY: 0 }, 0);
+    tl.set("#panel", { clipPath: "inset(0 100% 0 0)" }, 0);
+    tl.set("#name", { yPercent: 110 }, 0);
+    tl.set("#role", { yPercent: 120, opacity: 0 }, 0);
+    tl.set(tag, { opacity: 0, x: -12 }, 0);
+    tl.to("#bar", { scaleY: 1, duration: 0.45, ease: "expo.out" }, 0.05);
+    tl.to("#panel", { clipPath: "inset(0 0% 0 0)", duration: 0.6, ease: "expo.out" }, 0.18);
+    tl.to("#name", { yPercent: 0, duration: 0.6, ease: "expo.out" }, 0.3);
+    tl.to("#role", { yPercent: 0, opacity: 1, duration: 0.55, ease: "expo.out" }, 0.42);
+    tl.to(tag, { opacity: 1, x: 0, duration: 0.4, ease: "power3.out" }, 0.6);
+    const out = Math.max(1.4, D - 0.5);
+    tl.to("#panel", { clipPath: "inset(0 100% 0 0)", duration: 0.4, ease: "power3.in" }, out);
+    tl.to("#bar", { scaleY: 0, duration: 0.3, ease: "power2.in" }, out + 0.15);
+    window.__timelines.main = tl;
+  }
+  (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(build);
+})();
+</script>
+</body>
+</html>

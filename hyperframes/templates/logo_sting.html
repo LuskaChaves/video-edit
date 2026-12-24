@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="pt-BR" data-composition-variables='[
+  {"id":"wordmark","type":"string","label":"Marca / palavra","default":"DRENAGEM"},
+  {"id":"tagline","type":"string","label":"Tagline","default":"ESTUDO DE ALTERNATIVAS · KM 142"},
+  {"id":"logo","type":"image","label":"Logo (PNG/SVG, opcional)","default":""},
+  {"id":"seed","type":"number","label":"Semente","default":7},
+  {"id":"y","type":"number","label":"Centro vertical (0-1)","default":0.46}
+]'>
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width={{W}}, height={{H}}" />
+<script src="gsap.min.js"></script>
+<link rel="stylesheet" href="theme.css" />
+<style>
+  html, body { margin: 0; background: transparent; }
+  #root { position: relative; width: {{W}}px; height: {{H}}px; overflow: hidden; }
+  #stage { position: absolute; left: 0; top: 0; width: {{BW}}px; height: {{BH}}px; transform: scale({{S}}); transform-origin: 0 0; }
+  #fx { position: absolute; left: 0; top: 0; width: {{BW}}px; height: {{BH}}px; }
+  #mark { position: absolute; left: 0; right: 0; text-align: center; font-family: var(--font-display); font-weight: 900;
+          font-size: 150px; letter-spacing: -0.03em; color: var(--text); }
+  #logo { position: absolute; left: 50%; width: 200px; height: 200px; object-fit: contain; }
+  #tag { position: absolute; left: 0; right: 0; text-align: center; font-family: var(--font-mono); font-size: 28px;
+         letter-spacing: .22em; color: var(--muted); }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="{{DURATION}}" data-width="{{W}}" data-height="{{H}}">
+  <div id="stage">
+    <canvas id="fx" width="{{BW}}" height="{{BH}}"></canvas>
+    <img id="logo" alt="" />
+    <div id="mark" class="glow"></div>
+    <div id="tag"></div>
+  </div>
+</div>
+<script>
+(function () {
+  const D = {{DURATION}}, BW = {{BW}}, BH = {{BH}};
+  const V = Object.assign({ wordmark: "LOGO", tagline: "", logo: "", seed: 7, y: 0.46 },
+    (window.__hyperframes && window.__hyperframes.getVariables && window.__hyperframes.getVariables()) || {});
+  const cy = V.y * BH;
+  const mark = document.getElementById("mark"), tag = document.getElementById("tag"), logo = document.getElementById("logo");
+  mark.textContent = V.wordmark; mark.style.top = (cy - 95) + "px";
+  tag.textContent = V.tagline; tag.style.top = (cy + 90) + "px";
+  if (V.logo) { logo.src = V.logo; logo.style.top = (cy - 330) + "px"; } else { logo.style.display = "none"; }
+  // seeded PRNG: same particles every render, every seek order
+  function mulberry32(a) { return function () { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a);
+    t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+  const cv = document.getElementById("fx"), g = cv.getContext("2d");
+  const css = getComputedStyle(document.documentElement);
+  const primary = css.getPropertyValue("--primary").trim() || "#5BFF4A";
+  const textCol = css.getPropertyValue("--text").trim() || "#ffffff";
+  let P = [];
+
+  function targets() {   // sample the wordmark's pixels -> particle destinations
+    const off = document.createElement("canvas"); off.width = BW; off.height = BH;
+    const o = off.getContext("2d");
+    o.fillStyle = "#fff"; o.textAlign = "center"; o.textBaseline = "middle";
+    o.font = "900 150px " + (css.getPropertyValue("--font-display").trim() || "Arial");
+    o.fillText(V.wordmark, BW / 2, cy);
+    const data = o.getImageData(0, 0, BW, BH).data, pts = [], step = 6;
+    for (let y = 0; y < BH; y += step) for (let x = 0; x < BW; x += step) if (data[(y * BW + x) * 4 + 3] > 128) pts.push([x, y]);
+    return pts;
+  }
+  function setup() {
+    const rnd = mulberry32(Math.round(V.seed) * 9973 + 17);
+    const pts = targets();
+    const R = Math.hypot(BW, BH) * 0.65;
+    P = pts.map(function (p) {
+      const a = rnd() * Math.PI * 2, r = R * (0.35 + rnd() * 0.75);
+      return { tx: p[0], ty: p[1], sx: BW / 2 + Math.cos(a) * r, sy: cy + Math.sin(a) * r * 0.8, d: rnd() * 0.55,
+               s: 1.2 + rnd() * 2.6, c: rnd() < 0.72 ? primary : textCol, w: rnd() * Math.PI * 2 };
+    });
+  }
+  const easeOut = function (x) { return 1 - Math.pow(1 - x, 4); };
+  function draw(t) {   // pure function of t
+    g.clearRect(0, 0, BW, BH);
+    const fade = 1 - Math.min(1, Math.max(0, (t - 1.85) / 0.45));
+    if (fade <= 0) return;
+    for (const p of P) {
+      const q = Math.min(1, Math.max(0, (t - p.d) / 1.25)), e = easeOut(q);
+      const swirl = (1 - e) * 60 * Math.sin(p.w + t * 3);
+      const x = p.sx + (p.tx - p.sx) * e + swirl, y = p.sy + (p.ty - p.sy) * e + swirl * 0.5;
+      g.globalAlpha = (0.25 + 0.75 * e) * fade;
+      g.fillStyle = p.c;
+      g.beginPath(); g.arc(x, y, p.s * (1.6 - 0.6 * e), 0, Math.PI * 2); g.fill();
+    }
+    g.globalAlpha = 1;
+  }
+  function build() {
+    setup();
+    window.__timelines = window.__timelines || {};
+    const tl = gsap.timeline({ paused: true });
+    const clock = { t: 0 };
+    tl.set(mark, { opacity: 0, scale: 0.96, filter: "blur(6px)" }, 0);
+    tl.set(tag, { opacity: 0, letterSpacing: "0.6em" }, 0);
+    tl.set(logo, { xPercent: -50, opacity: 0, scale: 0.6 }, 0);
+    tl.to(clock, { t: D, duration: D, ease: "none", onUpdate: function () { draw(clock.t); } }, 0);
+    tl.to(mark, { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.55, ease: "power3.out" }, 1.55);
+    tl.to(logo, { opacity: 1, scale: 1, duration: 0.6, ease: "back.out(1.8)" }, 1.7);
+    tl.to(tag, { opacity: 1, letterSpacing: "0.22em", duration: 0.9, ease: "expo.out" }, 1.85);
+    if (D > 3.2) tl.to([mark, tag, logo], { scale: 1.03, duration: D - 3.0, ease: "sine.inOut" }, 2.6);
+    if (D > 3.0) tl.to([mark, tag, logo], { opacity: 0, filter: "blur(10px)", duration: 0.4, ease: "power2.in" }, D - 0.42);
+    window.__timelines.main = tl;
+    draw(0);
+  }
+  (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(build);
+})();
+</script>
+</body>
+</html>

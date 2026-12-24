@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="pt-BR" data-composition-variables='[
+  {"id":"filename","type":"string","label":"Arquivo","default":"calcula_vazao.py"},
+  {"id":"code","type":"string","label":"Código (use \\n para quebrar linha)","default":"def vazao(c, i, a_km2):\n    # método racional\n    return c * i * a_km2 / 3.6\n\nq = vazao(0.70, 120, 0.133)\nprint(f\"Q = {q:.2f} m³/s\")"},
+  {"id":"cps","type":"number","label":"Caracteres por segundo","default":38},
+  {"id":"highlight_line","type":"number","label":"Linha em destaque no fim (1 = primeira, 0 = nenhuma)","default":3},
+  {"id":"output","type":"string","label":"Saída do terminal (opcional)","default":"Q = 3.10 m³/s"},
+  {"id":"y","type":"number","label":"Centro vertical (0-1)","default":0.48}
+]'>
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width={{W}}, height={{H}}" />
+<script src="gsap.min.js"></script>
+<link rel="stylesheet" href="theme.css" />
+<style>
+  html, body { margin: 0; background: transparent; }
+  #root { position: relative; width: {{W}}px; height: {{H}}px; overflow: hidden; }
+  #stage { position: absolute; left: 0; top: 0; width: {{BW}}px; height: {{BH}}px; transform: scale({{S}}); transform-origin: 0 0; }
+  #win { position: absolute; left: 50%; width: 900px; border-radius: 20px; overflow: hidden; background: #0d0f0e;
+         border: 1.5px solid rgba(var(--dim-rgb), .9); box-shadow: 0 30px 70px rgba(0,0,0,.6), 0 0 40px rgba(var(--primary-rgb), .12); }
+  #bar { height: 54px; background: #171a19; display: flex; align-items: center; gap: 10px; padding: 0 20px; border-bottom: 1px solid #2a2f2c; }
+  .dot { width: 14px; height: 14px; border-radius: 50%; }
+  #tab { margin-left: 18px; font-family: var(--font-mono); font-size: 20px; color: var(--muted); padding: 8px 14px; background: #0d0f0e; border-radius: 8px 8px 0 0; }
+  #code { position: relative; padding: 26px 0 30px; font-family: var(--font-mono); font-size: 27px; line-height: 1.6; color: #d8e0db; min-height: 300px; }
+  .ln { display: block; padding: 0 34px 0 0; white-space: pre; position: relative; }
+  .ln .no { display: inline-block; width: 64px; text-align: right; padding-right: 24px; color: #4b5650; }
+  .ln.hl { background: rgba(var(--primary-rgb), .12); box-shadow: inset 4px 0 0 var(--primary); }
+  .k { color: #c792ea; } .s { color: #c3e88d; } .n { color: #f78c6c; } .c { color: #5f6f66; font-style: italic; } .f { color: var(--primary); }
+  .ch { visibility: hidden; }
+  #caret { position: absolute; width: 3px; height: 1.25em; background: var(--primary); box-shadow: 0 0 10px var(--primary); }
+  #out { border-top: 1px solid #2a2f2c; padding: 18px 34px 22px; font-family: var(--font-mono); font-size: 26px; color: var(--primary); }
+  #out .p { color: var(--muted); margin-right: 14px; }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="{{DURATION}}" data-width="{{W}}" data-height="{{H}}">
+  <div id="stage">
+    <div id="win">
+      <div id="bar"><span class="dot" style="background:#ff5f57"></span><span class="dot" style="background:#febc2e"></span>
+        <span class="dot" style="background:#28c840"></span><span id="tab"></span></div>
+      <div id="code"><div id="caret"></div></div>
+      <div id="out"><span class="p">$</span><span id="otext"></span></div>
+    </div>
+  </div>
+</div>
+<script>
+(function () {
+  const D = {{DURATION}}, BH = {{BH}};
+  const V = Object.assign({ filename: "", code: "", cps: 38, highlight_line: 0, output: "", y: 0.48 },
+    (window.__hyperframes && window.__hyperframes.getVariables && window.__hyperframes.getVariables()) || {});
+  const win = document.getElementById("win");
+  win.style.top = (V.y * BH) + "px";
+  document.getElementById("tab").textContent = V.filename;
+  const KW = /^(def|return|for|in|if|else|elif|import|from|as|class|while|print|lambda|with|True|False|None|const|let|function)$/;
+  // tokenize Python-ish code into colored spans of single characters (revealed one by one)
+  const code = String(V.code).replace(/\\n/g, "\n");
+  const host = document.getElementById("code");
+  const chars = [];
+  code.split("\n").forEach(function (line, li) {
+    const ln = document.createElement("span"); ln.className = "ln"; ln.dataset.line = li + 1;
+    const no = document.createElement("span"); no.className = "no"; no.textContent = li + 1; ln.appendChild(no);
+    const re = /(#.*$)|("[^"]*"|'[^']*'|f"[^"]*")|(\b\d+(?:\.\d+)?\b)|([A-Za-z_]\w*)(?=\()|([A-Za-z_]\w*)|(\s+)|(.)/g;
+    let m;
+    while ((m = re.exec(line)) !== null) {
+      const tok = m[0];
+      let cls = "";
+      if (m[1]) cls = "c"; else if (m[2]) cls = "s"; else if (m[3]) cls = "n"; else if (m[4]) cls = KW.test(tok) ? "k" : "f";
+      else if (m[5]) cls = KW.test(tok) ? "k" : "";
+      for (const ch of tok) { const s = document.createElement("span"); s.className = "ch " + cls; s.textContent = ch; ln.appendChild(s); chars.push(s); }
+    }
+    const nl = document.createElement("span"); nl.className = "ch"; nl.textContent = ""; ln.appendChild(nl); chars.push(nl);
+    host.appendChild(ln);
+  });
+  const caret = document.getElementById("caret"), otext = document.getElementById("otext");
+  const hlN = Math.round(V.highlight_line);
+  const hlLine = hlN > 0 ? host.querySelector('.ln[data-line="' + hlN + '"]') : null;
+  const typeDur = chars.length / Math.max(5, V.cps);
+  const clock = { t: 0 };
+  function render(t) {   // pure function of t
+    const nvis = Math.min(chars.length, Math.floor(Math.max(0, t - 0.5) * V.cps));
+    for (let i = 0; i < chars.length; i++) chars[i].style.visibility = i < nvis ? "visible" : "hidden";
+    const last = chars[Math.max(0, nvis - 1)];
+    const hr = host.getBoundingClientRect(), r = last.getBoundingClientRect(), sc = {{S}};
+    caret.style.left = ((r.right - hr.left) / sc + (nvis ? 2 : 88)) + "px";
+    caret.style.top = ((r.top - hr.top) / sc + 4) + "px";
+    caret.style.opacity = (nvis < chars.length || Math.floor(t * 2) % 2 === 0) ? 1 : 0;
+    const tOut = 0.5 + typeDur + 0.35;
+    otext.textContent = t >= tOut ? String(V.output).slice(0, Math.floor((t - tOut) * 40)) : "";
+    if (hlLine) hlLine.classList.toggle("hl", t >= 0.5 + typeDur + 0.2);   // state derived from t: seek-safe
+  }
+  function build() {
+    window.__timelines = window.__timelines || {};
+    const tl = gsap.timeline({ paused: true });
+    tl.set(win, { xPercent: -50, yPercent: -50, opacity: 0, y: 50, rotationX: 12, transformPerspective: 1400 }, 0);
+    tl.to(win, { opacity: 1, y: 0, rotationX: 0, duration: 0.7, ease: "expo.out" }, 0.05);
+    tl.to(clock, { t: D, duration: D, ease: "none", onUpdate: function () { render(clock.t); } }, 0);
+    if (D > 3) tl.to(win, { opacity: 0, y: -30, duration: 0.35, ease: "power2.in" }, D - 0.37);
+    window.__timelines.main = tl;
+    render(0);
+  }
+  (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(build);
+})();
+</script>
+</body>
+</html>

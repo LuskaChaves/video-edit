@@ -1,0 +1,17 @@
+# Motion Design Video Editor — dependências (Python 3.10+; testado em 3.13 / Windows 11)
+numpy>=1.26
+opencv-python>=4.9,<5        # 4.x: mantém o CascadeClassifier (detecção de rosto); o 5.0 removeu
+Pillow>=10.0
+scipy>=1.11
+soundfile>=0.12
+PyYAML>=6.0
+pydantic>=2.5
+faster-whisper>=1.0          # transcrição com timestamps por palavra (CPU int8 ou CUDA)
+librosa>=0.10                # beat tracking / BPM da música
+pymupdf>=1.24                # PDFs (plantas, perfis) -> imagem + busca de termos
+ezdxf>=1.1                   # DXF -> linework animado
+imageio-ffmpeg>=0.5          # FFmpeg estático embutido (dispensa instalação do sistema)
+pytest>=8.0                  # testes
+# FFmpeg do sistema (opcional, recomendado para ter ffprobe):
+#   Windows: winget install Gyan.FFmpeg   ·   macOS: brew install ffmpeg   ·   Linux: apt install ffmpeg
+# Whisper em GPU (opcional): instale cuBLAS/cuDNN do CUDA 12 (pip install nvidia-cublas-cu12 nvidia-cudnn-cu12)

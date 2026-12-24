@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="pt-BR" data-composition-variables='[
+  {"id":"model","type":"string","label":"Modelo 3D (.glb; .gltf só com tudo embutido)","default":""},
+  {"id":"look","type":"enum","label":"Visual","default":"realista","options":["realista","desenho"]},
+  {"id":"background","type":"string","label":"Fundo: paper | transparent | #hex","default":"paper"},
+  {"id":"az0","type":"number","label":"Órbita: azimute inicial (graus)","default":-35},
+  {"id":"az1","type":"number","label":"Órbita: azimute final","default":20},
+  {"id":"el0","type":"number","label":"Elevação inicial (graus)","default":24},
+  {"id":"el1","type":"number","label":"Elevação final","default":16},
+  {"id":"zoom0","type":"number","label":"Zoom inicial (1 = enquadra tudo)","default":1.0},
+  {"id":"zoom1","type":"number","label":"Zoom final","default":1.15},
+  {"id":"focus","type":"string","label":"Nós a enquadrar (vírgulas; vazio = modelo todo)","default":""},
+  {"id":"highlight","type":"string","label":"Nós a destacar na cor primária (vírgulas)","default":""},
+  {"id":"highlight_at","type":"number","label":"Destaque: tempo (s)","default":1.2},
+  {"id":"labels","type":"string","label":"Rótulos: nó|Texto|t ; nó|Texto|t","default":""},
+  {"id":"section","type":"string","label":"Corte: eixo:de:até (frações da caixa, ex. z:1:0.5)","default":""},
+  {"id":"section_at","type":"number","label":"Corte: início (s)","default":0.8},
+  {"id":"section_dur","type":"number","label":"Corte: duração (s)","default":1.6},
+  {"id":"animation","type":"string","label":"Clipe de animação do arquivo (* = primeiro)","default":""},
+  {"id":"exposure","type":"number","label":"Exposição","default":0.9},
+  {"id":"env_image","type":"string","label":"HDRI equiretangular JPG/PNG (opcional)","default":""},
+  {"id":"shadow","type":"boolean","label":"Sombra no chão","default":true},
+  {"id":"y","type":"number","label":"Centro vertical do modelo (0-1)","default":0.47}
+]'>
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width={{W}}, height={{H}}" />
+<script src="gsap.min.js"></script>
+<link rel="stylesheet" href="theme.css" />
+<style>
+  html, body { margin: 0; background: var(--vs-background, #F5EBDD); }
+  html.clear, html.clear body { background: transparent; }
+  #root { position: relative; width: {{W}}px; height: {{H}}px; overflow: hidden; background: var(--vs-background, #F5EBDD); }
+  #root.clear { background: transparent; }
+  #stage { position: absolute; left: 0; top: 0; width: {{BW}}px; height: {{BH}}px; transform: scale({{S}}); transform-origin: 0 0;
+           background: var(--vs-background, #F5EBDD); }   /* HyperFrames captures #stage: the backdrop must live here */
+  html.clear #stage { background: transparent; }
+  #gl { position: absolute; left: 0; top: 0; width: {{BW}}px; height: {{BH}}px; }
+  #ov { position: absolute; left: 0; top: 0; width: {{BW}}px; height: {{BH}}px; overflow: visible; }
+  .m3-lbl { position: absolute; font-family: var(--font-heading); font-weight: 800; font-size: 40px; letter-spacing: -0.01em;
+            text-transform: uppercase; color: var(--text); white-space: nowrap; padding: 8px 16px 9px; border-radius: 10px;
+            background: rgba(var(--background-rgb, 245, 235, 221), .82); border-left: 6px solid var(--primary); }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="{{DURATION}}" data-width="{{W}}" data-height="{{H}}">
+  <div id="stage">
+    <canvas id="gl" width="{{W}}" height="{{H}}"></canvas>
+    <svg id="ov" viewBox="0 0 {{BW}} {{BH}}"></svg>
+  </div>
+</div>
+<script>
+/* Clock + variables (classic script): the module fills host.render and resolves buildReady when the model is loaded. */
+(function () {
+  const decl = JSON.parse(document.documentElement.getAttribute("data-composition-variables") || "[]");
+  const V = {};
+  decl.forEach(function (v) { V[v.id] = v.default; });
+  Object.assign(V, (window.__hyperframes && window.__hyperframes.getVariables && window.__hyperframes.getVariables()) || {});
+  const host = { V: V, D: {{DURATION}}, clock: { t: 0 }, render: null };
+  window.__m3 = host;
+  window.__hf = window.__hf || {};
+  window.__hf.buildReady = window.__hf.buildReady || {};
+  window.__hf.buildReady.main = new Promise(function (r) { host.ready = r; });
+  const tl = gsap.timeline({ paused: true });
+  tl.to(host.clock, { t: host.D, duration: host.D, ease: "none", onUpdate: function () { if (host.render) host.render(host.clock.t); } });
+  window.__timelines = window.__timelines || {};
+  window.__timelines.main = tl;
+  const bg = String(V.background || "paper");
+  const root = document.getElementById("root");
+  if (bg === "transparent") { root.className = "clear"; document.documentElement.className = "clear"; }
+  else if (bg.charAt(0) === "#") { root.style.backgroundColor = bg; document.getElementById("stage").style.backgroundColor = bg; document.documentElement.style.backgroundColor = bg; document.body.style.backgroundColor = bg; }
+})();
+</script>
+<script type="module">
+import * as THREE from "./model_3d.three.js";
+import { GLTFLoader } from "./model_3d.gltf.js";
+import { RoomEnvironment } from "./model_3d.room.js";
+
+const host = window.__m3, V = host.V, D = host.D;
+const BW = {{BW}}, BH = {{BH}};
+const css = getComputedStyle(document.documentElement);
+const PRIMARY = new THREE.Color(css.getPropertyValue("--primary").trim() || "#E87932");
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const ease = (u) => (u < 0.5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2);
+const prog = (t, a, d) => (d <= 0 ? (t >= a ? 1 : 0) : clamp((t - a) / d));
+const lerp = (a, b, u) => a + (b - a) * u;
+
+const renderer = new THREE.WebGLRenderer({ canvas: document.getElementById("gl"), antialias: true, alpha: true,
+                                           preserveDrawingBuffer: true });
+renderer.setPixelRatio(1);
+renderer.setSize({{W}}, {{H}}, false);
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+renderer.setClearColor(0x000000, 0);
+renderer.localClippingEnabled = true;
+const real = V.look !== "desenho";
+renderer.toneMapping = real ? THREE.ACESFilmicToneMapping : THREE.NoToneMapping;
+renderer.toneMappingExposure = Number(V.exposure) || 1;
+renderer.shadowMap.enabled = real && V.shadow !== false;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(30, BW / BH, 0.01, 5000);
+
+async function environment() {
+  const pmrem = new THREE.PMREMGenerator(renderer);
+  if (V.env_image) {
+    const tex = await new THREE.TextureLoader().loadAsync(V.env_image);
+    tex.mapping = THREE.EquirectangularReflectionMapping;
+    tex.colorSpace = THREE.SRGBColorSpace;
+    return pmrem.fromEquirectangular(tex).texture;
+  }
+  return pmrem.fromScene(new RoomEnvironment(), 0.03).texture;
+}
+
+const EDIT = { steel: /a[cç]o|steel|metal|ancor|anchor|barra|rebar|vergalh/i, tendon: /cabo|cordoalh|tendon|strand|protens/i,
+               glass: /vidro|glass|guarda/i };
+function drawingMaterial(name) {
+  if (EDIT.tendon.test(name)) return new THREE.MeshLambertMaterial({ color: PRIMARY });
+  if (EDIT.steel.test(name)) return new THREE.MeshLambertMaterial({ color: new THREE.Color("#4B443D") });
+  if (EDIT.glass.test(name)) return new THREE.MeshLambertMaterial({ color: new THREE.Color("#DCD2C4"), transparent: true, opacity: 0.45 });
+  return new THREE.MeshLambertMaterial({ color: new THREE.Color("#E8CBA8") });
+}
+
+const plane = new THREE.Plane(new THREE.Vector3(-1, 0, 0), 1e9);
+const meshes = [];
+let model, box, sphere, focusBox, mixer = null, clip = null, sec = null;
+const labels = [], hl = new Set(String(V.highlight || "").split(",").map((s) => s.trim()).filter(Boolean));
+
+function nodeBox(names) {
+  const b = new THREE.Box3();
+  let any = false;
+  model.traverse(function (o) {
+    if (names.has(o.name)) { b.expandByObject(o); any = true; }
+  });
+  return any ? b : null;
+}
+
+async function build() {
+  const gltf = await new GLTFLoader().loadAsync(V.model);
+  model = gltf.scene;
+  scene.add(model);
+  model.updateMatrixWorld(true);
+  box = new THREE.Box3().setFromObject(model);
+  sphere = box.getBoundingSphere(new THREE.Sphere());
+  const focus = new Set(String(V.focus || "").split(",").map((s) => s.trim()).filter(Boolean));
+  focusBox = (focus.size && nodeBox(focus)) || box;
+  model.traverse(function (o) {
+    if (!o.isMesh) return;
+    const owner = o.name || (o.parent && o.parent.name) || "";
+    let mats = Array.isArray(o.material) ? o.material : [o.material];
+    mats = mats.map(function (m) {
+      const nm = (m && m.name ? m.name + " " : "") + owner;
+      const mm = real ? m.clone() : drawingMaterial(nm);
+      mm.clippingPlanes = [plane];
+      mm.clipShadows = true;
+      mm.side = THREE.DoubleSide;
+      return mm;
+    });
+    o.material = Array.isArray(o.material) ? mats : mats[0];
+    o.castShadow = o.receiveShadow = real;
+    const hit = hl.has(o.name) || (o.parent && hl.has(o.parent.name));
+    meshes.push({ o, mats, hit, base: mats.map((m) => (m.color ? m.color.clone() : null)) });
+    if (!real) {
+      const e = new THREE.LineSegments(new THREE.EdgesGeometry(o.geometry, 28),
+        new THREE.LineBasicMaterial({ color: 0x292621, transparent: true, opacity: 0.75, clippingPlanes: [plane] }));
+      o.add(e);
+    }
+  });
+  if (real) {
+    scene.environment = await environment();
+    const sun = new THREE.DirectionalLight(0xffffff, 1.6);
+    const r = sphere.radius;
+    sun.position.copy(sphere.center).add(new THREE.Vector3(-0.6 * r, 1.6 * r, 0.9 * r));
+    sun.target.position.copy(sphere.center);
+    sun.castShadow = renderer.shadowMap.enabled;
+    sun.shadow.mapSize.set(2048, 2048);
+    const sc = sun.shadow.camera;
+    sc.left = sc.bottom = -1.6 * r; sc.right = sc.top = 1.6 * r; sc.near = 0.01; sc.far = 6 * r;
+    sun.shadow.bias = -0.0005;
+    scene.add(sun, sun.target);
+    if (renderer.shadowMap.enabled) {
+      const g = new THREE.Mesh(new THREE.PlaneGeometry(8 * r, 8 * r), new THREE.ShadowMaterial({ opacity: 0.22 }));
+      g.rotation.x = -Math.PI / 2;
+      g.position.set(sphere.center.x, box.min.y - 0.001 * r, sphere.center.z);
+      g.receiveShadow = true;
+      scene.add(g);
+    }
+  } else {
+    scene.add(new THREE.HemisphereLight(0xfffaf2, 0xcdb393, 2.1));
+    const d = new THREE.DirectionalLight(0xfff1e0, 1.4);
+    d.position.set(-4, 9, 6);
+    scene.add(d);
+  }
+  if (V.animation && gltf.animations.length) {
+    clip = V.animation === "*" ? gltf.animations[0] : (THREE.AnimationClip.findByName(gltf.animations, V.animation) || gltf.animations[0]);
+    mixer = new THREE.AnimationMixer(model);
+    mixer.clipAction(clip).play();
+  }
+  if (V.section) {   // axis:from:to — keep the part below the plane, sweeping from `from` to `to` (fractions of the box)
+    const [ax, f0, f1] = String(V.section).split(":");
+    const k = { x: 0, y: 1, z: 2 }[ax] ?? 0;
+    const n = new THREE.Vector3(); n.setComponent(k, -1);
+    plane.normal.copy(n);
+    sec = { k, f0: Number(f0 ?? 1), f1: Number(f1 ?? 0.5) };
+  }
+  const ov = document.getElementById("ov");
+  String(V.labels || "").split(";").map((s) => s.trim()).filter(Boolean).forEach(function (spec) {
+    const [node, text, t] = spec.split("|");
+    const b = nodeBox(new Set([node.trim()]));
+    if (!b) return;
+    const el = document.createElement("div");
+    el.className = "m3-lbl"; el.textContent = text || node;
+    document.getElementById("stage").appendChild(el);
+    const ln = document.createElementNS("http://www.w3.org/2000/svg", "polyline");
+    ln.setAttribute("fill", "none"); ln.setAttribute("stroke", css.getPropertyValue("--text").trim() || "#292621");
+    ln.setAttribute("stroke-width", "2.4");
+    ov.appendChild(ln);
+    const dot = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+    dot.setAttribute("r", "7"); dot.setAttribute("fill", PRIMARY.getStyle());
+    ov.appendChild(dot);
+    labels.push({ el, ln, dot, p: b.getCenter(new THREE.Vector3()), t: Number(t) || 0.5, i: labels.length });
+  });
+}
+
+function proj(v) {
+  const p = v.clone().project(camera);
+  return [(p.x + 1) / 2 * BW, (1 - p.y) / 2 * BH];
+}
+
+function render(t) {
+  const u = ease(prog(t, 0, D));
+  const fc = focusBox.getCenter(new THREE.Vector3());
+  const fr = focusBox.getBoundingSphere(new THREE.Sphere()).radius;
+  const fov = 30;
+  const zoom = lerp(Number(V.zoom0) || 1, Number(V.zoom1) || 1, u);
+  // fit the focus sphere in the NARROWER field of view (horizontal in 9:16)
+  const hfov = 2 * Math.atan(Math.tan((fov / 2) * Math.PI / 180) * (BW / BH)) * 180 / Math.PI;
+  const dist = (fr / Math.sin((Math.min(fov, hfov) / 2) * Math.PI / 180)) * 1.04 / zoom;
+  const az = lerp(Number(V.az0), Number(V.az1), u) * Math.PI / 180, el = lerp(Number(V.el0), Number(V.el1), u) * Math.PI / 180;
+  camera.fov = fov;
+  camera.position.set(fc.x + dist * Math.cos(el) * Math.sin(az), fc.y + dist * Math.sin(el), fc.z + dist * Math.cos(el) * Math.cos(az));
+  camera.lookAt(fc);
+  camera.setViewOffset(BW, BH, 0, -((Number(V.y) || 0.47) - 0.5) * BH, BW, BH);
+  camera.updateProjectionMatrix();
+  if (mixer) mixer.setTime(Math.min(t, clip.duration));
+  if (sec) {
+    const s = ease(prog(t, Number(V.section_at) || 0, Number(V.section_dur) || 1));
+    const lo = box.min.getComponent(sec.k), hi = box.max.getComponent(sec.k);
+    plane.constant = lo + (hi - lo) * lerp(sec.f0, sec.f1, s) + 1e-4;
+  }
+  const h = ease(prog(t, Number(V.highlight_at) || 0, 0.6));
+  meshes.forEach(function (m) {
+    if (!m.hit) return;
+    m.mats.forEach(function (mt, i) {
+      if (real && mt.emissive) { mt.emissive.copy(PRIMARY); mt.emissiveIntensity = 0.55 * h; }
+      else if (mt.color && m.base[i]) mt.color.copy(m.base[i]).lerp(PRIMARY, h);
+    });
+  });
+  renderer.render(scene, camera);
+  labels.forEach(function (L) {
+    const a = ease(prog(t, L.t, 0.5));
+    const p = proj(L.p);
+    const w = L.el.offsetWidth || 300;   // keep labels inside the Reels safe zone (right 13 %, left 6 %)
+    const lx = clamp(p[0] + (L.i % 2 ? -w - 40 : 60), 0.06 * BW, 0.87 * BW - w), ly = p[1] - 170 - 150 * L.i;
+    L.el.style.left = lx + "px"; L.el.style.top = ly + "px";
+    L.el.style.opacity = a; L.el.style.transform = `translateY(${(1 - a) * 18}px)`;
+    L.ln.setAttribute("points", `${p[0]},${p[1]} ${lerp(p[0], lx + 20, a)},${lerp(p[1], ly + 58, a)}`);
+    L.ln.setAttribute("opacity", a);
+    L.dot.setAttribute("cx", p[0]); L.dot.setAttribute("cy", p[1]); L.dot.setAttribute("opacity", a);
+  });
+}
+
+try {
+  await (document.fonts ? document.fonts.ready : Promise.resolve());
+  await build();
+  host.render = render;
+  render(host.clock.t || 0);
+  host.ready();
+} catch (e) {
+  document.getElementById("stage").insertAdjacentHTML("beforeend",
+    `<div style="position:absolute;left:60px;top:900px;font:32px monospace;color:#B8432B">model_3d: ${String(e).slice(0, 200)}</div>`);
+  host.ready();
+}
+</script>
+</body>
+</html>

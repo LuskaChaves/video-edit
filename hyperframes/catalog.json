@@ -1,0 +1,3498 @@
+{
+ "fetched": "2026-10-12",
+ "source": "https://raw.githubusercontent.com/heygen-com/hyperframes/main/registry",
+ "hyperframes": "0.8.149",
+ "items": [
+  {
+   "name": "ai-answer-rank",
+   "title": "AI Answer Rank",
+   "description": "Is your brand in the AI answer? A question types into a chat card, the assistant answers with a ranked list of three picks, then re-ranks: the promoted brand slides into its slot, the picks below step down, and the brand row lands with the one accent highlight and a check. For answer-engine and AI-visibility marketing",
+   "tags": [
+    "mock-ui",
+    "ai",
+    "chat",
+    "ranking",
+    "list",
+    "marketing",
+    "ad-template",
+    "square"
+   ],
+   "dimensions": {
+    "width": 1080,
+    "height": 1080
+   },
+   "duration": 9
+  },
+  {
+   "name": "ai-chat-reveal",
+   "title": "AI Chat Reveal",
+   "description": "A question is typed on a rising keyboard, sent, and answered by an AI that streams its reply word by word on a measured token rhythm - thinking dot, uneven bursts, bulleted list - before the app cuts to a branded closing card",
+   "tags": [
+    "showcase",
+    "mock-ui",
+    "ai",
+    "chat",
+    "vertical",
+    "ad-template"
+   ],
+   "dimensions": {
+    "width": 1080,
+    "height": 1920
+   },
+   "duration": 19.3333
+  },
+  {
+   "name": "app-showcase",
+   "title": "App Showcase",
+   "description": "Fitness app product showcase with three floating smartphone screens",
+   "tags": [
+    "showcase",
+    "app",
+    "3d"
+   ],
+   "dimensions": {
+    "width": 1920,
+    "height": 1080
+   },
+   "duration": 5.5
+  },
+  {
+   "name": "apple-money-count",
+   "title": "Apple Money Count",
+   "description": "Apple-style finance counter that counts from $0 to $10,000, flashes green, and bursts money icons with sound.",
+   "tags": [
+    "showcase",
+    "finance",
+    "kinetic",
+    "youtube",
+    "sfx"
+   ],
+   "dimensions": {
+    "width": 1920,
+    "height": 1080
+   },
+   "duration": 5
+  },
+  {
+   "name": "aurora",
+   "title": "Aurora",
+   "description": "Green and violet aurora curtains ripple across a night sky. A WebGPU shader from the Shaders library (shaders.com, MIT).",
+   "tags": [
+    "webgpu",
+    "webgpu-shader",
+    "background",
+    "light",
+    "aurora",
+    "sky"
+   ],
+   "dimensions": {
+    "width": 1920,
+    "height": 1080
+   },
+   "duration": 2
+  },
+  {
+   "name": "bar-chart-race",
+   "title": "Bar Chart Race",
+   "description": "Ranked bars grow and overtake each other as a time series advances, with the axis rescaling as values climb and the accent handing over to whoever leads",
+   "tags": [
+    "data",
+    "chart",
+    "statistics",
+    "ranking"
+   ],
+   "dimensions": {
+    "width": 1920,
+    "height": 1080
+   },
+   "duration": 12
+  },
+  {
+   "name": "beat-freeze-cut",
+   "title": "Beat Freeze Cut",
+   "description": "A beat-driven speed ramp, freeze-frame hit, and hard-cut sequence for music-led promos and montages.",
+   "tags": [
+    "transition",
+    "music",
+    "beat-driven",
+    "freeze-frame"
+   ],
+   "dimensions": {
+    "width": 1920,
+    "height": 1080
+   },
+   "duration": 6
+  },
+  {
+   "name": "blob",
+   "title": "Blob",
+   "description": "A soft coral and pink blob with a warm highlight slowly changes shape on black. A WebGPU shader from the Shaders library (shaders.com, MIT).",
+   "tags": [
+    "webgpu",
+    "webgpu-shader",
+    "background",
+    "abstract",
+    "organic",
+    "gradient"
+   ],
+   "dimensions": {
+    "width": 1920,
+    "height": 1080
+   },
+   "duration": 2
+  },
+  {
+   "name": "blue-sweater-intro-video",
+   "title": "Blue Sweater Intro Video",
+   "description": "Warm AI creator intro sequence that resolves into an X follow card for @_blue_sweater_.",
+   "tags": [
+    "showcase",
+    "ai",
+    "creator",
+    "sfx"
+   ],
+   "dimensions": {
+    "width": 1920,
+    "height": 1080
+   },
+   "duration": 12
+  },
+  {
+   "name": "camcorder-hud",
+   "title": "Camcorder HUD",
+   "description": "Responsive REC, battery, editable date placeholder, and timeline-driven counter overlay for creator-camera and camcorder treatments",
+   "tags": [
+    "camcorder",
+    "camera",
+    "recording",
+    "hud",
+    "overlay",
+    "creator",
+    "media-treatment-overlay"
+   ],
+   "dimensions": {
+    "width": 1920,
+    "height": 1080
+   },
+   "duration": 4
+  },
+  {
+   "name": "camera-dolly-zoom",
+   "title": "Dolly Zoom (Vertigo Shot)",
+   "description": "Camera tracks toward or away from the subject while the field of view changes the opposite way, so the subject holds its frame size while the background collapses behind it or rushes in. Focal length is solved from dolly distance every frame against d * tan(FOV/2) = const, not keyframed beside it. Requires depth: the subject sits on the z = 0 plane and the content behind it must be layered or genuinely 3D (translateZ at two or more distinct depths) -- a flat element gains nothing from this move.",
+   "tags": [
+    "camera",
+    "depth",
+    "3d",
+    "cinematic"
+   ],
+   "dimensions": {
+    "width": 1920,
+    "height": 1080
+   },
+   "duration": 4
+  },
+  {
+   "name": "canopy-part-title",
+   "title": "Canopy Part Title",
+   "description": "Leaves sweep through the frame and part to reveal the headline.",
+   "tags": [
+    "3d-motion",
+    "title-card",
+    "leaves",
+    "organic",
+    "depth-of-field",
+    "two-headlines",
+    "sweep"
+   ],
+   "dimensions": {
+    "width": 1920,
+    "height": 1080
+   },
+   "duration": 12
+  },
+  {
+   "name": "carousel-circle-1",
+   "title": "Circle Carousel 1",
+   "description": "Image cards ride a circle with a size gradient by depth angle, sweeping in fast-slow-fast swings (Circle style 1); 12 image slots.",
+   "tags": [
+    "carousel",
+    "gallery",
+    "images",
+    "showcase",
+    "circle"
+   ],
+   "dimensions": {
+    "width": 1920,
+    "height": 1080
+   },
+   "duration": 6
+  },
+  {
+   "name": "carousel-circle-2",
+   "title": "Circle Carousel 2",
+   "description": "Image cards ride a circle with a size gradient by depth angle, sweeping in fast-slow-fast swings (Circle style 2); 12 image slots.",
+   "tags": [
+    "carousel",
+    "gallery",
+    "images",
+    "showcase",
+    "circle"
+   ],
+   "dimensions": {
+    "width": 1920,
+    "height": 1080
+   },
+   "duration": 6
+  },
+  {
+   "name": "carousel-circle-3",
+   "title": "Circle Carousel 3",
+   "description": "Image cards ride a circle with a size gradient by depth angle, sweeping in fast-slow-fast swings (Circle style 3); 12 image slots.",
+   "tags": [
+    "carousel",
+    "gallery",
+    "images",
+    "showcase",
+    "circle"
+   ],
+   "dimensions": {
+    "width": 1920,
+    "height": 1080
+   },
+   "duration": 6
+  },
+  {
+   "name": "carousel-circle-4",
+   "title": "Circle Carousel 4",
+   "description": "Image cards ride a circle with a size gradient by depth angle, sweeping in fast-slow-fast swings (Circle style 4); 12 image slots.",
+   "tags": [
+    "carousel",
+    "gallery",
+    "images",
+    "showcase",
+    "circle"
+   ],
+   "dimensions": {
+    "width": 1920,
+    "height": 1080
+   },
+   "duration": 6
+  },
+  {
+   "name": "carousel-circle-5",
+   "title": "Circle Carousel 5",
+   "description": "Image cards ride a circle with a size gradient by depth angle, sweeping in fast-slow-fast swings (Circle style 5); 12 image slots.",
+   "tags": [
+    "carousel",
+    "gallery",
+    "images",
+    "showcase",
+    "circle"
+   ],
+   "dimensions": {
+    "width": 1920,
+    "height": 1080
+   },
+   "duration": 6
+  },
+  {
+   "name": "carousel-orbit-1",
+   "title": "Orbit Carousel 1",
+   "description": "Image cards on a spinning 3D Fibonacci sphere, billboarded to the camera, sized by camera distance (Orbit style 1); 24 image slots.",
+   "tags": [
+    "carousel",
+    "gallery",
+    "images",
+    "showcase",
+    "orbit",
+    "3d"
+   ],
+   "dimensions": {
+    "width": 1920,
+    "height": 1080
+   },
+   "duration": 6
+  },
+  {
+   "name": "carousel-orbit-2",
+   "title": "Orbit Carousel 2",
+   "description": "Image cards on a spinning 3D Fibonacci sphere, billboarded to the camera, sized by camera distance (Orbit style 2); 24 image slots.",
+   "tags": [
+    "carousel",
+    "gallery",
+    "images",
+    "showcase",
+    "orbit",
+    "3d"
+   ],
+   "dimensions": {
+    "width": 1920,
+    "height": 1080
+   },
+   "duration": 6
+  },
+  {
+   "name": "carousel-orbit-3",
+   "title": "Orbit Carousel 3",
+   "description": "Image cards on a spinning 3D Fibonacci sphere, billboarded to the camera, sized by camera distance (Orbit style 3); 24 image slots.",
+   "tags": [
+    "carousel",
+    "gallery",
+    "images",
+    "showcase",
+    "orbit",
+    "3d"
+   ],
+   "dimensions": {
+    "width": 1920,
+    "height": 1080
+   },
+   "duration": 6
+  },
+  {
+   "name": "carousel-orbit-4",
+   "title": "Orbit Carousel 4",
+   "description": "Image cards on a spinning 3D Fibonacci sphere, billboarded to the camera, sized by camera distance (Orbit style 4); 24 image slots.",
+   "tags": [
+    "carousel",
+    "gallery",
+    "images",
+    "showcase",
+    "orbit",
+    "3d"
+   ],
+   "dimensions": {
+    "width": 1920,
+    "height": 1080
+   },
+   "duration": 6
+  },
+  {
+   "name": "carousel-orbit-5",
+   "title": "Orbit Carousel 5",
+   "description": "Image cards on a spinning 3D Fibonacci sphere, billboarded to the camera, sized by camera distance (Orbit style 5); 24 image slots.",
+   "tags": [
+    "carousel",
+    "gallery",
+    "images",
+    "showcase",
+    "orbit",
+    "3d"
+   ],
+   "dimensions": {
+    "width": 1920,
+    "height": 1080
+   },
+   "duration": 6
+  },
+  {
+   "name": "carousel-path-1",
+   "title": "Path Carousel 1",
+   "description": "Image cards ride an open bezier path (arc, V, diagonal, wave, S-curve) with depth scaling and tangent rotation (Path style 1); 24 image slots.",
+   "tags": [
+    "carousel",
+    "gallery",
+    "images",
+    "showcase",
+    "path"
+   ],
+   "dimensions": {
+    "width": 1920,
+    "height": 1080
+   },
+   "duration": 6
+  },
+  {
+   "name": "carousel-path-2",
+   "title": "Path Carousel 2",
+   "description": "Image cards ride an open bezier path (arc, V, diagonal, wave, S-curve) with depth scaling and tangent rotation (Path style 2); 12 image slots.",
+   "tags": [
+    "carousel",
+    "gallery",
+    "images",
+    "showcase",
+    "path"
+   ],
+   "dimensions": {
+    "width": 1920,
+    "height": 1080
+   },
+   "duration": 6
+  },
+  {
+   "name": "carousel-path-3",
+   "title": "Path Carousel 3",
+   "description": "Image cards ride an open bezier path (arc, V, diagonal, wave, S-curve) with depth scaling and tangent rotation (Path style 3); 12 image slots.",
+   "tags": [
+    "carousel",
+    "gallery",
+    "images",
+    "showcase",
+    "path"
+   ],
+   "dimensions": {
+    "width": 1920,
+    "height": 1080
+   },
+   "duration": 6
+  },
+  {
+   "name": "carousel-path-4",
+   "title": "Path Carousel 4",
+   "description": "Image cards ride an open bezier path (arc, V, diagonal, wave, S-curve) with depth scaling and tangent rotation (Path style 4); 24 image slots.",
+   "tags": [
+    "carousel",
+    "gallery",
+    "images",
+    "showcase",
+    "path"
+   ],
+   "dimensions": {
+    "width": 1920,
+    "height": 1080
+   },
+   "duration": 6
+  },
+  {
+   "name": "carousel-path-5",
+   "title": "Path Carousel 5",
+   "description": "Image cards ride an open bezier path (arc, V, diagonal, wave, S-curve) with depth scaling and tangent rotation (Path style 5); 24 image slots.",
+   "tags": [
+    "carousel",
+    "gallery",
+    "images",
+    "showcase",
+    "path"
+   ],
+   "dimensions": {
+    "width": 1920,
+    "height": 1080
+   },
+   "duration": 6
+  },
+  {
+   "name": "carousel-text-circle-1",
+   "title": "Text + Circle Carousel 1",
+   "description": "A headline mask-reveals word by word while a circle carousel converges from off-frame and threads the line, collapses to centre, hard-cuts to a second line that arrives at 1.4× (Circle style 1).",
+   "tags": [
+    "carousel",
+    "title-card",
+    "kinetic-text",
+    "images",
+    "showcase",
+    "circle"
+   ],
+   "dimensions": {
+    "width": 1920,
+    "height": 1080
+   },
+   "duration": 5
+  },
+  {
+   "name": "carousel-text-circle-2",
+   "title": "Text + Circle Carousel 2",
+   "description": "A headline mask-reveals word by word while a circle carousel converges from off-frame and threads the line, collapses to centre, hard-cuts to a second line that arrives at 1.4× (Circle style 2).",
+   "tags": [
+    "carousel",
+    "title-card",
+    "kinetic-text",
+    "images",
+    "showcase",
+    "circle"
+   ],
+   "dimensions": {
+    "width": 1920,
+    "height": 1080
+   },
+   "duration": 5
+  },
+  {
+   "name": "carousel-text-circle-3",
+   "title": "Text + Circle Carousel 3",
+   "description": "A headline mask-reveals word by word while a circle carousel converges from off-frame and threads the line, collapses to centre, hard-cuts to a second line that arrives at 1.4× (Circle style 3).",
+   "tags": [
+    "carousel",
+    "title-card",
+    "kinetic-text",
+    "images",
+    "showcase",
+    "circle"
+   ],
+   "dimensions": {
+    "width": 1920,
+    "height": 1080
+   },
+   "duration": 5
+  },
+  {
+   "name": "carousel-text-circle-4",
+   "title": "Text + Circle Carousel 4",
+   "description": "A headline mask-reveals word by word while a circle carousel converges from off-frame and threads the line, collapses to centre, hard-cuts to a second line that arrives at 1.4× (Circle style 4).",
+   "tags": [
+    "carousel",
+    "title-card",
+    "kinetic-text",
+    "images",
+    "showcase",
+    "circle"
+   ],
+   "dimensions": {
+    "width": 1920,
+    "height": 1080
+   },
+   "duration": 5
+  },
+  {
+   "name": "carousel-text-circle-5",
+   "title": "Text + Circle Carousel 5",
+   "description": "A headline mask-reveals word by word while a circle carousel converges from off-frame and threads the line, collapses to centre, hard-cuts to a second line that arrives at 1.4× (Circle style 5).",
+   "tags": [
+    "carousel",
+    "title-card",
+    "kinetic-text",
+    "images",
+    "showcase",
+    "circle"
+   ],
+   "dimensions": {
+    "width": 1920,
+    "height": 1080
+   },
+   "duration": 5
+  },
+  {
+   "name": "carousel-vision-1",
+   "title": "Vision Carousel 1",
+   "description": "A ring of large image cards tilted into a row under a 3D camera, each card turning toward the centre (Vision style 1); 12 image slots.",
+   "tags": [
+    "carousel",
+    "gallery",
+    "images",
+    "showcase",
+    "vision",
+    "3d"
+   ],
+   "dimensions": {
+    "width": 1920,
+    "height": 1080
+   },
+   "duration": 6
+  },
+  {
+   "name": "carousel-vision-2",
+   "title": "Vision Carousel 2",
+   "description": "A ring of large image cards tilted into a row under a 3D camera, each card turning toward the centre (Vision style 2); 12 image slots.",
+   "tags": [
+    "carousel",
+    "gallery",
+    "images",
+    "showcase",
+    "vision",
+    "3d"
+   ],
+   "dimensions": {
+    "width": 1920,
+    "height": 1080
+   },
+   "duration": 6
+  },
+  {
+   "name": "carousel-vision-3",
+   "title": "Vision Carousel 3",
+   "description": "A ring of large image cards tilted into a row under a 3D camera, each card turning toward the centre (Vision style 3); 12 image slots.",
+   "tags": [
+    "carousel",
+    "gallery",
+    "images",
+    "showcase",
+    "vision",
+    "3d"
+   ],
+   "dimensions": {
+    "width": 1920,
+    "height": 1080
+   },
+   "duration": 6
+  },
+  {
+   "name": "carousel-vision-4",
+   "title": "Vision Carousel 4",
+   "description": "A ring of large image cards tilted into a row under a 3D camera, each card turning toward the centre (Vision style 4); 12 image slots.",
+   "tags": [
+    "carousel",
+    "gallery",
+    "images",
+    "showcase",
+    "vision",
+    "3d"
+   ],
+   "dimensions": {
+    "width": 1920,
+    "height": 1080
+   },
+   "duration": 6
+  },
+  {
+   "name": "carousel-vision-5",
+   "title": "Vision Carousel 5",
+   "description": "A ring of large image cards tilted into a row under a 3D camera, each card turning toward the centre (Vision style 5); 12 image slots.",
+   "tags": [
+    "carousel",
+    "gallery",
+    "images",
+    "showcase",
+    "vision",
+    "3d"
+   ],
+   "dimensions": {
+    "width": 1920,
+    "height": 1080
+   },
+   "duration": 6
+  },
+  {
+   "name": "chatgpt-exchange",
+   "title": "ChatGPT Exchange",
+   "description": "A portrait ChatGPT-style exchange types and sends a prompt, streams an answer, assembles a comparison table, and scrolls back through the result",
+   "tags": [
+    "showcase",
+    "mock-ui",
+    "ai",
+    "chat",
+    "vertical",
+    "ad-template"
+   ],
+   "dimensions": {
+    "width": 1080,
+    "height": 1920
+   },
+   "duration": 14.9
+  },
+  {
+   "name": "chromatic-radial-split",
+   "title": "Chromatic Radial Split",
+   "description": "Shader transition with chromatic aberration radial split",
+   "tags": [
+    "transition",
+    "shader"
+   ],
+   "dimensions": {
+    "width": 1920,
+    "height": 1080
+   },
+   "duration": 4
+  },
+  {
+   "name": "chrome-orb",
+   "title": "Chrome Orb",
+   "description": "A mirror-chrome orb reflects a bright studio light, on black. A WebGPU shader from the Shaders library (shaders.com, MIT).",
+   "tags": [
+    "webgpu",
+    "webgpu-shader",
+    "object",
+    "chrome",
+    "metal",
+    "material"
+   ],
+   "dimensions": {
+    "width": 1920,
+    "height": 1080
+   },
+   "duration": 2
+  },
+  {
+   "name": "cinemagraph",
+   "title": "Cinemagraph",
+   "description": "A still photograph with one living region: the frame is frozen while a single feathered window keeps moving - here, steam rising over a cup - drawn from the seek time alone with a period that divides the duration, so the render loops seamlessly. Swap the placeholder scene for a freeze-frame still masked over a looping video to cinemagraph real footage.",
+   "tags": [
+    "effect",
+    "cinemagraph",
+    "photo",
+    "loop",
+    "freeze-frame"
+   ],
+   "dimensions": {
+    "width": 1920,
+    "height": 1080
+   },
+   "duration": 10
+  },
+  {
+   "name": "cinematic-zoom",
+   "title": "Cinematic Zoom",
+   "description": "Shader transition with dramatic zoom blur",
+   "tags": [
+    "transition",
+    "shader"
+   ],
+   "dimensions": {
+    "width": 1920,
+    "height": 1080
+   },
+   "duration": 4
+  },
+  {
+   "name": "claude-exchange",
+   "title": "Claude Exchange",
+   "description": "A portrait Claude-style exchange types a prompt, works through search and reasoning steps, then streams a detailed answer with citations and actions",
+   "tags": [
+    "showcase",
+    "mock-ui",
+    "ai",
+    "chat",
+    "vertical",
+    "ad-template"
+   ],
+   "dimensions": {
+    "width": 1080,
+    "height": 1920
+   },
+   "duration": 21.4
+  },
+  {
+   "name": "code-3d-extrude",
+   "title": "Code 3D Extrude",
+   "description": "Syntax-highlighted code on a lit, beveled 3D slab that rotates through real space and settles to a readable rest — true WebGL depth and lighting, not a 2D transform.",
+   "tags": [
+    "code",
+    "code-animation",
+    "3d",
+    "webgl",
+    "developer"
+   ],
+   "dimensions": {
+    "width": 1920,
+    "height": 1080
+   },
+   "duration": 8
+  },
+  {
+   "name": "code-diff",
+   "title": "Code Diff",
+   "description": "An edit shown as a colored diff — removed lines collapse in red, added lines expand in green.",
+   "tags": [
+    "code",
+    "code-animation",
+    "diff",
+    "developer"
+   ],
+   "dimensions": {
+    "width": 1920,
+    "height": 1080
+   },
+   "duration": 6
+  },
+  {
+   "name": "code-highlight",
+   "title": "Code Highlight Sweep",
+   "description": "A highlight band sweeps across a target line while the surrounding context dims — draws the eye to one line.",
+   "tags": [
+    "code",
+    "code-animation",
+    "highlight",
+    "developer"
+   ],
+   "dimensions": {
+    "width": 1920,
+    "height": 1080
+   },
+   "duration": 5
+  },
+  {
+   "name": "code-morph",
+   "title": "Code Morph",
+   "description": "One snippet transforms into another — tokens glide between positions, leavers fade out, enterers fade in. Shiki Magic Move re-driven as a paused GSAP timeline.",
+   "tags": [
+    "code",
+    "code-animation",
+    "morph",
+    "refactor",
+    "developer"
+   ],
+   "dimensions": {
+    "width": 1920,
+    "height": 1080
+   },
+   "duration": 7
+  },
+  {
+   "name": "code-particle-assemble",
+   "title": "Code Particle Assemble",
+   "description": "Thousands of GPU points scatter through space and fly to the exact glyph pixels of the code, resolving into readable syntax-highlighted text — a particle system, not a token tween.",
+   "tags": [
+    "code",
+    "code-animation",
+    "particles",
+    "gpu",
+    "webgl",
+    "developer"
+   ],
+   "dimensions": {
+    "width": 1920,
+    "height": 1080
+   },
+   "duration": 8
+  },
+  {
+   "name": "code-scroll",
+   "title": "Code Scroll To Line",
+   "description": "The camera scrolls a long file to bring a target line to center and spotlights it — for walking through real modules.",
+   "tags": [
+    "code",
+    "code-animation",
+    "scroll",
+    "developer"
+   ],
+   "dimensions": {
+    "width": 1920,
+    "height": 1080
+   },
+   "duration": 6
+  },
+  {
+   "name": "code-shader-dissolve",
+   "title": "Code Shader Dissolve",
+   "description": "The code compiles into existence: a GPU fragment shader resolves it out of seeded noise with a chromatic dissolve front and edge glow, then holds crisp.",
+   "tags": [
+    "code",
+    "code-animation",
+    "shader",
+    "webgl",
+    "developer"
+   ],
+   "dimensions": {
+    "width": 1920,
+    "height": 1080
+   },
+   "duration": 7
+  },
+  {
+   "name": "code-slice-hero",
+   "title": "Code Slice Hero",
+   "description": "A tiled headline surface flips cell by cell under a sweeping depth field to reveal the rear headline.",
+   "tags": [
+    "3d-motion",
+    "transition",
+    "typography",
+    "tiles",
+    "flip",
+    "webgl2",
+    "shadows",
+    "two-headlines"
+   ],
+   "dimensions": {
+    "width": 1920,
+    "height": 1080
+   },
+   "duration": 8
+  },
+  {
+   "name": "code-snippet-apple-terminal-pro",
+   "title": "Code Snippet - Apple Terminal Pro",
+   "description": "Apple Terminal Pro profile: black background with grey text and lime green cursor, per-character typing animation of a shell session.",
+   "tags": [
+    "code",
+    "developer",
+    "showcase",
+    "terminal",
+    "apple",
+    "apple-terminal"
+   ],
+   "dimensions": {
+    "width": 1920,
+    "height": 1080
+   },
+   "duration": 12
+  },
+  {
+   "name": "code-snippet-dark-2026",
+   "title": "Code Snippet - Dark 2026",
+   "description": "VS Code workbench with per-character typing animation in the Dark 2026 theme. Full editor chrome with activity bar, sidebar, tabs, terminal, and status bar.",
+   "tags": [
+    "code",
+    "developer",
+    "showcase",
+    "vscode"
+   ],
+   "dimensions": {
+    "width": 1920,
+    "height": 1080
+   },
+   "duration": 11
+  },
+  {
+   "name": "code-snippet-dark-modern",
+   "title": "Code Snippet - Dark Modern",
+   "description": "VS Code workbench with per-character typing animation in the Dark Modern theme. Full editor chrome with activity bar, sidebar, tabs, terminal, and status bar.",
+   "tags": [
+    "code",
+    "developer",
+    "showcase",
+    "vscode"
+   ],
+   "dimensions": {
+    "width": 1920,
+    "height": 1080
+   },
+   "duration": 11
+  },
+  {
+   "name": "code-typing",
+   "title": "Code Typing",
+   "description": "Token-streamed typing reveal with a caret that tracks the frontier — deterministic, no CSS animation.",
+   "tags": [
+    "code",
+    "code-animation",
+    "typing",
+    "developer"
+   ],
+   "dimensions": {
+    "width": 1920,
+    "height": 1080
+   },
+   "duration": 5
+  },
+  {
+   "name": "color-wheel",
+   "title": "Color Wheel",
+   "description": "A wide gradient slides slowly through the colours of the rainbow. A WebGPU shader from the Shaders library (shaders.com, MIT).",
+   "tags": [
+    "webgpu",
+    "webgpu-shader",
+    "background",
+    "gradient",
+    "rainbow",
+    "color"
+   ],
+   "dimensions": {
+    "width": 1920,
+    "height": 1080
+   },
+   "duration": 2
+  },
+  {
+   "name": "cosmic-orb",
+   "title": "Cosmic Orb",
+   "description": "An iridescent soap-bubble planet: a slowly spinning sphere of nebula bands, dust lanes and twinkling stars wrapped in a refracting glass limb with chromatic aberration at the edge.",
+   "tags": [
+    "webgl",
+    "shader",
+    "background",
+    "showcase",
+    "3d"
+   ],
+   "dimensions": {
+    "width": 1920,
+    "height": 1080
+   },
+   "duration": 10
+  },
+  {
+   "name": "cross-warp-morph",
+   "title": "Cross Warp Morph",
+   "description": "Shader transition with cross-warped morphing",
+   "tags": [
+    "transition",
+    "shader"
+   ],
+   "dimensions": {
+    "width": 1920,
+    "height": 1080
+   },
+   "duration": 4
+  },
+  {
+   "name": "cuboid-carousel",
+   "title": "Cuboid Carousel",
+   "description": "A chain of bevelled cuboids rides a travelling wave as a content carousel.",
+   "tags": [
+    "3d-motion",
+    "carousel",
+    "cards",
+    "travelling-wave",
+    "pbr",
+    "shadows",
+    "room-environment"
+   ],
+   "dimensions": {
+    "width": 1920,
+    "height": 1080
+   },
+   "duration": 6.67
+  },
+  {
+   "name": "data-chart",
+   "title": "Data Chart",
+   "description": "Animated bar + line chart with staggered reveal, NYT-style typography, and value labels",
+   "tags": [
+    "data",
+    "chart",
+    "statistics"
+   ],
+   "dimensions": {
+    "width": 1920,
+    "height": 1080
+   },
+   "duration": 15
+  },
+  {
+   "name": "domain-warp-dissolve",
+   "title": "Domain Warp Dissolve",
+   "description": "Shader transition with fractal noise domain warping",
+   "tags": [
+    "transition",
+    "shader"
+   ],
+   "dimensions": {
+    "width": 1920,
+    "height": 1080
+   },
+   "duration": 4
+  },
+  {
+   "name": "exploded-stack",
+   "title": "Exploded Stack",
+   "description": "Isometric layer plates explode apart with a label beside each layer, hold, then collapse back into one stack. Built for architecture and system diagrams.",
+   "tags": [
+    "3d-object",
+    "three-js",
+    "webgl",
+    "isometric",
+    "exploded-view",
+    "layers",
+    "diagram",
+    "architecture"
+   ],
+   "dimensions": {
+    "width": 1920,
+    "height": 1080
+   },
+   "duration": 5
+  },
+  {
+   "name": "extruded-logo",
+   "title": "Extruded Logo",
+   "description": "Beveled 3D letters flip up one by one, the word swings so light runs across the bevels, then settles for a readable hold. Chrome, gold or matte.",
+   "tags": [
+    "3d-object",
+    "three-js",
+    "webgl",
+    "logo",
+    "text",
+    "extruded",
+    "title-card"
+   ],
+   "dimensions": {
+    "width": 1920,
+    "height": 1080
+   },
+   "duration": 5
+  },
+  {
+   "name": "falling-lines",
+   "title": "Falling Lines",
+   "description": "White lines fall down the frame at varied speeds, each fading into a trail. A WebGPU shader from the Shaders library (shaders.com, MIT).",
+   "tags": [
+    "webgpu",
+    "webgpu-shader",
+    "background",
+    "texture",
+    "lines",
+    "rain",
+    "monochrome"
+   ],
+   "dimensions": {
+    "width": 1920,
+    "height": 1080
+   },
+   "duration": 2
+  },
+  {
+   "name": "flash-through-white",
+   "title": "Flash Through White",
+   "description": "Shader transition with white flash crossfade",
+   "tags": [
+    "transition",
+    "shader"
+   ],
+   "dimensions": {
+    "width": 1920,
+    "height": 1080
+   },
+   "duration": 4
+  },
+  {
+   "name": "flowchart",
+   "title": "Flowchart",
+   "description": "Animated decision tree with SVG connectors, sticky-note nodes, cursor interaction, and typing correction",
+   "tags": [
+    "diagram",
+    "flowchart",
+    "interactive"
+   ],
+   "dimensions": {
+    "width": 1920,
+    "height": 1080
+   },
+   "duration": 12
+  },
+  {
+   "name": "flowchart-vertical",
+   "title": "Flowchart Vertical",
+   "description": "Portrait animated decision tree with SVG connectors, sticky-note nodes, cursor interaction, and typing correction",
+   "tags": [
+    "diagram",
+    "flowchart",
+    "interactive",
+    "portrait"
+   ],
+   "dimensions": {
+    "width": 1440,
+    "height": 2560
+   },
+   "duration": 12
+  },
+  {
+   "name": "flowing-gradient",
+   "title": "Flowing Gradient",
+   "description": "Bands of orange and violet flow across the frame in a smooth gradient. A WebGPU shader from the Shaders library (shaders.com, MIT).",
+   "tags": [
+    "webgpu",
+    "webgpu-shader",
+    "background",
+    "gradient",
+    "color",
+    "flow"
+   ],
+   "dimensions": {
+    "width": 1920,
+    "height": 1080
+   },
+   "duration": 2
+  },
+  {
+   "name": "fractal-noise",
+   "title": "Fractal Noise",
+   "description": "Soft grey fractal noise drifts across the frame like slow clouds. A WebGPU shader from the Shaders library (shaders.com, MIT).",
+   "tags": [
+    "webgpu",
+    "webgpu-shader",
+    "background",
+    "noise",
+    "texture",
+    "clouds"
+   ],
+   "dimensions": {
+    "width": 1920,
+    "height": 1080
+   },
+   "duration": 2
+  },
+  {
+   "name": "freeze-frame-dressing",
+   "title": "Freeze-Frame Dressing",
+   "description": "Timeline-driven paper, tape, and flash dressing for a freeze-frame or background-removed subject",
+   "tags": [
+    "freeze-frame",
+    "cutout",
+    "scrapbook",
+    "paper",
+    "social",
+    "overlay",
+    "media-treatment-overlay"
+   ],
+   "dimensions": {
+    "width": 1920,
+    "height": 1080
+   },
+   "duration": 4
+  },
+  {
+   "name": "frost",
+   "title": "Frost",
+   "description": "A frozen blue orb with frost creeping in from its edge, on black. A WebGPU shader from the Shaders library (shaders.com, MIT).",
+   "tags": [
+    "webgpu",
+    "webgpu-shader",
+    "orb",
+    "ice",
+    "frost",
+    "material"
+   ],
+   "dimensions": {
+    "width": 1920,
+    "height": 1080
+   },
+   "duration": 2
+  },
+  {
+   "name": "frost-sequence-camera-orbit",
+   "title": "Frost Sequence Camera Orbit",
+   "description": "An orbiting camera follows an ice logo as it breaks apart, reforms into two text moments, and fades.",
+   "tags": [
+    "3d-motion",
+    "ice",
+    "frost",
+    "camera-orbit",
+    "logo",
+    "particles",
+    "webgpu",
+    "two-headlines"
+   ],
+   "dimensions": {
+    "width": 1920,
+    "height": 1080
+   },
+   "duration": 22.5
+  },
+  {
+   "name": "gabor-noise",
+   "title": "Gabor Noise",
+   "description": "Grey streaky noise drifts across the frame like a moving fingerprint. A WebGPU shader from the Shaders library (shaders.com, MIT).",
+   "tags": [
+    "webgpu",
+    "webgpu-shader",
+    "background",
+    "texture",
+    "noise",
+    "monochrome"
+   ],
+   "dimensions": {
+    "width": 1920,
+    "height": 1080
+   },
+   "duration": 2
+  },
+  {
+   "name": "gallery-tunnel",
+   "title": "Gallery Tunnel",
+   "description": "An infinite corridor of panels: a square tunnel receding to a vanishing point, its floor, ceiling and walls tiled with saturated colour slabs and caller-supplied images that swell toward camera and exit past you, the far end dissolving into fog.",
+   "tags": [
+    "webgl",
+    "3d",
+    "background",
+    "showcase",
+    "depth",
+    "loop"
+   ],
+   "dimensions": {
+    "width": 1920,
+    "height": 1080
+   },
+   "duration": 12
+  },
+  {
+   "name": "glass-hero",
+   "title": "Glass Hero",
+   "description": "A solid glass object rises in front of a giant headline and keeps turning, so the type bends and splits into colour through it.",
+   "tags": [
+    "3d-object",
+    "three-js",
+    "webgl",
+    "glass",
+    "refraction",
+    "hero",
+    "title-card"
+   ],
+   "dimensions": {
+    "width": 1920,
+    "height": 1080
+   },
+   "duration": 5
+  },
+  {
+   "name": "glass-shard-title",
+   "title": "Glass Shard Title",
+   "description": "Glass shards fly in through fog and tile themselves into the headline.",
+   "tags": [
+    "3d-motion",
+    "title-card",
+    "glass",
+    "voronoi",
+    "shards",
+    "fog",
+    "hdr"
+   ],
+   "dimensions": {
+    "width": 1920,
+    "height": 1080
+   },
+   "duration": 12.16
+  },
+  {
+   "name": "glitch",
+   "title": "Glitch",
+   "description": "Shader transition with digital glitch artifacts",
+   "tags": [
+    "transition",
+    "shader"
+   ],
+   "dimensions": {
+    "width": 1920,
+    "height": 1080
+   },
+   "duration": 4
+  },
+  {
+   "name": "godrays",
+   "title": "Godrays",
+   "description": "Rays of light fan out from a corner and drift across a deep blue field. A WebGPU shader from the Shaders library (shaders.com, MIT).",
+   "tags": [
+    "webgpu",
+    "webgpu-shader",
+    "background",
+    "light",
+    "rays"
+   ],
+   "dimensions": {
+    "width": 1920,
+    "height": 1080
+   },
+   "duration": 2
+  },
+  {
+   "name": "goo",
+   "title": "Goo",
+   "description": "A glossy green liquid ball whose surface bulges and ripples like wet goo, centred on black. A WebGPU shader from the Shaders library (shaders.com, MIT).",
+   "tags": [
+    "webgpu",
+    "webgpu-shader",
+    "liquid",
+    "3d",
+    "organic",
+    "orb"
+   ],
+   "dimensions": {
+    "width": 1920,
+    "height": 1080
+   },
+   "duration": 2
+  },
+  {
+   "name": "gooey-split",
+   "title": "Gooey Split",
+   "description": "A dot splits into a three-dot menu with a gooey metaball neck, spins into a swirl mark under directional shutter motion blur, then breaks back into three dots and merges into one. The goo is an SVG blur-and-threshold filter on the dots; the blur integrates each part along its real trajectory, so the smear follows the direction and speed of the spin.",
+   "tags": [
+    "effect",
+    "gooey",
+    "metaball",
+    "motion-blur",
+    "morph",
+    "logo",
+    "icon"
+   ],
+   "dimensions": {
+    "width": 1920,
+    "height": 1080
+   },
+   "duration": 4.7
+  },
+  {
+   "name": "gravitational-lens",
+   "title": "Gravitational Lens",
+   "description": "Shader transition with gravitational lensing distortion",
+   "tags": [
+    "transition",
+    "shader"
+   ],
+   "dimensions": {
+    "width": 1920,
+    "height": 1080
+   },
+   "duration": 4
+  },
+  {
+   "name": "halftone-field",
+   "title": "Halftone Field",
+   "description": "A full-bleed halftone light field: a grid of dots whose size and colour track a slow flowing simplex-noise field, so broad bands of light sweep across a mostly-black frame like a giant LED wall showing a plasma. Built to run under type.",
+   "tags": [
+    "webgl",
+    "shader",
+    "background",
+    "texture",
+    "halftone"
+   ],
+   "dimensions": {
+    "width": 1920,
+    "height": 1080
+   },
+   "duration": 10
+  },
+  {
+   "name": "heatmap",
+   "title": "Heatmap",
+   "description": "Thermal colours flow through a glowing orb, on black. A WebGPU shader from the Shaders library (shaders.com, MIT).",
+   "tags": [
+    "webgpu",
+    "webgpu-shader",
+    "object",
+    "heat",
+    "thermal",
+    "glow"
+   ],
+   "dimensions": {
+    "width": 1920,
+    "height": 1080
+   },
+   "duration": 2
+  },
+  {
+   "name": "heygen-avatar-promo-card",
+   "title": "HeyGen Avatar Promo Card",
+   "description": "A portrait HeyGen offer card pairs a moving avatar mosaic with bold promotional typography and a branded callout",
+   "tags": [
+    "showcase",
+    "avatar",
+    "promotion",
+    "vertical"
+   ],
+   "dimensions": {
+    "width": 1080,
+    "height": 1920
+   },
+   "duration": 10
+  },
+  {
+   "name": "hologram",
+   "title": "Hologram",
+   "description": "A pale blue holographic orb with scan rings and flicker, on black. A WebGPU shader from the Shaders library (shaders.com, MIT).",
+   "tags": [
+    "webgpu",
+    "webgpu-shader",
+    "object",
+    "hologram",
+    "sci-fi",
+    "blue"
+   ],
+   "dimensions": {
+    "width": 1920,
+    "height": 1080
+   },
+   "duration": 2
+  },
+  {
+   "name": "holographic",
+   "title": "Holographic",
+   "description": "An iridescent foil orb with a shifting rainbow sheen, centred on black. A WebGPU shader from the Shaders library (shaders.com, MIT).",
+   "tags": [
+    "webgpu",
+    "webgpu-shader",
+    "holographic",
+    "iridescent",
+    "rainbow",
+    "orb"
+   ],
+   "dimensions": {
+    "width": 1920,
+    "height": 1080
+   },
+   "duration": 2
+  },
+  {
+   "name": "hw-frame",
+   "title": "Sketched Frame",
+   "description": "Media in a hand-drawn border with corner doodles and a handwritten caption; the unit tilts slightly and boils (images inside the block; keep live footage in the host)",
+   "tags": [
+    "handwritten",
+    "frame",
+    "media"
+   ],
+   "dimensions": {
+    "width": 1920,
+    "height": 1080
+   },
+   "duration": 8
+  },
+  {
+   "name": "hw-path-text",
+   "title": "Text Along a Path",
+   "description": "Handwriting flowing along any SVG path with a per-character reveal; the path is the only geometry input",
+   "tags": [
+    "handwritten",
+    "typography",
+    "path",
+    "overlay"
+   ],
+   "dimensions": {
+    "width": 1920,
+    "height": 1080
+   },
+   "duration": 6
+  },
+  {
+   "name": "hw-pipeline",
+   "title": "Hand-Drawn Flowchart",
+   "description": "Wobbled boxes with handwritten labels joined by curved connectors, drawing on in sequence from a node list",
+   "tags": [
+    "handwritten",
+    "diagram",
+    "data-viz",
+    "overlay"
+   ],
+   "dimensions": {
+    "width": 1920,
+    "height": 1080
+   },
+   "duration": 7
+  },
+  {
+   "name": "hw-scribble-transition",
+   "title": "Scribble Transition",
+   "description": "Overlay transition: scribble bands accumulate to cover the frame with a solid backstop, the host cuts beneath, and the scribble clears",
+   "tags": [
+    "handwritten",
+    "transition",
+    "wipe"
+   ],
+   "dimensions": {
+    "width": 1920,
+    "height": 1080
+   },
+   "duration": 2.2
+  },
+  {
+   "name": "hw-text-cloud",
+   "title": "Speech Bubble",
+   "description": "Hand-drawn speech bubble with a positionable tail: outline draws on, paper fill fades in, handwritten text types per character; boils",
+   "tags": [
+    "handwritten",
+    "speech-bubble",
+    "overlay"
+   ],
+   "dimensions": {
+    "width": 1920,
+    "height": 1080
+   },
+   "duration": 6
+  },
+  {
+   "name": "hw-title",
+   "title": "Handwritten Title",
+   "description": "Handwritten display text with a scalar-driven word-by-word highlight sweep and a seeded squiggle underline sized to the text; boils",
+   "tags": [
+    "handwritten",
+    "typography",
+    "title-card",
+    "overlay"
+   ],
+   "dimensions": {
+    "width": 1920,
+    "height": 1080
+   },
+   "duration": 6
+  },
+  {
+   "name": "hw-write-title",
+   "title": "Handwritten Write-On Title",
+   "description": "True glyph write-on: filled Caveat letterforms revealed by baked per-glyph centerline strokes traced in real stroke order with a curvature-adaptive pen-velocity ease (fast on straights, slow into curves, inter-stroke pen lifts); optional squiggle underline; boils",
+   "tags": [
+    "handwritten",
+    "typography",
+    "title-card",
+    "write-on",
+    "overlay"
+   ],
+   "dimensions": {
+    "width": 1920,
+    "height": 1080
+   },
+   "duration": 6
+  },
+  {
+   "name": "instagram-follow",
+   "title": "Instagram Follow",
+   "description": "Animated Instagram follow overlay with profile card and follow button",
+   "tags": [
+    "social",
+    "overlay",
+    "instagram"
+   ],
+   "dimensions": {
+    "width": 1080,
+    "height": 1920
+   },
+   "duration": 4.5
+  },
+  {
+   "name": "ios26-liquid-glass",
+   "title": "iOS 26 Liquid Glass Home Screen",
+   "description": "3D iPhone with a normal iOS 26 home screen, liquid glass app icons, shader wallpaper, dock, and fluid glass notifications that drop from the status area onto a GLTF device model.",
+   "tags": [
+    "liquid-glass-html-in-canvas",
+    "webgpu",
+    "3d",
+    "iphone",
+    "ios26",
+    "notifications",
+    "gltf",
+    "html-in-canvas"
+   ],
+   "dimensions": {
+    "width": 1920,
+    "height": 1080
+   },
+   "duration": 15
+  },
+  {
+   "name": "lens-flare",
+   "title": "Lens Flare",
+   "description": "A camera lens flare: a bright star burst and a faint rainbow halo that slowly shimmer on black. A WebGPU shader from the Shaders library (shaders.com, MIT).",
+   "tags": [
+    "webgpu",
+    "webgpu-shader",
+    "background",
+    "light",
+    "flare",
+    "glow"
+   ],
+   "dimensions": {
+    "width": 1920,
+    "height": 1080
+   },
+   "duration": 2
+  },
+  {
+   "name": "light-edge",
+   "title": "Light Edge",
+   "description": "Purple and cyan light races around the edge of an orb on black. A WebGPU shader from the Shaders library (shaders.com, MIT).",
+   "tags": [
+    "webgpu",
+    "webgpu-shader",
+    "object",
+    "light",
+    "glow",
+    "neon",
+    "edge"
+   ],
+   "dimensions": {
+    "width": 1920,
+    "height": 1080
+   },
+   "duration": 2
+  },
+  {
+   "name": "light-leak",
+   "title": "Light Leak",
+   "description": "Shader transition with cinematic light leak overlay",
+   "tags": [
+    "transition",
+    "shader"
+   ],
+   "dimensions": {
+    "width": 1920,
+    "height": 1080
+   },
+   "duration": 4
+  },
+  {
+   "name": "liquid-glass-notification",
+   "title": "Liquid Glass Notification",
+   "description": "Frosted glass notification cards floating over an aurora shader background",
+   "tags": [
+    "html-in-canvas",
+    "liquid-glass-html-in-canvas",
+    "webgpu"
+   ],
+   "dimensions": {
+    "width": 1920,
+    "height": 1080
+   },
+   "duration": 8
+  },
+  {
+   "name": "liquid-glass-widgets",
+   "title": "Liquid Glass Widgets",
+   "description": "Frosted glass stat cards, showcase panel and pill chips over an aurora shader background",
+   "tags": [
+    "html-in-canvas",
+    "liquid-glass-html-in-canvas",
+    "webgpu"
+   ],
+   "dimensions": {
+    "width": 1920,
+    "height": 1080
+   },
+   "duration": 8
+  },
+  {
+   "name": "liquid-metal",
+   "title": "Liquid Metal",
+   "description": "A chrome sphere ripples and flows like molten metal on black. A WebGPU shader from the Shaders library (shaders.com, MIT).",
+   "tags": [
+    "webgpu",
+    "webgpu-shader",
+    "object",
+    "metal",
+    "chrome",
+    "liquid",
+    "sphere"
+   ],
+   "dimensions": {
+    "width": 1920,
+    "height": 1080
+   },
+   "duration": 2
+  },
+  {
+   "name": "logo-outro",
+   "title": "Logo Outro",
+   "description": "Cinematic logo reveal with piece-by-piece assembly, glow bloom, tagline fade-in, and URL pill",
+   "tags": [
+    "branding",
+    "outro",
+    "logo"
+   ],
+   "dimensions": {
+    "width": 1920,
+    "height": 1080
+   },
+   "duration": 6
+  },
+  {
+   "name": "lottie-character-walk",
+   "title": "Lottie Character Walk",
+   "description": "A jointed flat character walks in on planted feet, stops and points at a card; the body acting is a Lottie file and the stage is GSAP.",
+   "tags": [
+    "character",
+    "character-animation",
+    "mascot",
+    "walk-cycle",
+    "gesture",
+    "pointing",
+    "puppet",
+    "lottie",
+    "explainer"
+   ],
+   "dimensions": {
+    "width": 1920,
+    "height": 1080
+   },
+   "duration": 7.5
+  },
+  {
+   "name": "lower-third-bild",
+   "title": "Lower Third — BILD Style",
+   "description": "News-style lower third with tight-fit text boxes: white headline bar with red drop-shadow, red sub-line with white drop-shadow.",
+   "tags": [
+    "broadcast",
+    "lower-third",
+    "news",
+    "overlay"
+   ],
+   "dimensions": {
+    "width": 1920,
+    "height": 1080
+   },
+   "duration": 8
+  },
+  {
+   "name": "lt-accent-underline",
+   "title": "Lower Third — Accent Underline",
+   "description": "Cardless lower third for footage overlay: name rises, an accent rule draws left-to-right, role fades in; text-shadowed for legibility",
+   "tags": [
+    "lower-third",
+    "overlay",
+    "podcast",
+    "interview",
+    "minimal"
+   ],
+   "dimensions": {
+    "width": 1920,
+    "height": 1080
+   },
+   "duration": 4.8
+  },
+  {
+   "name": "lt-bold-block",
+   "title": "Lower Third — Bold Block",
+   "description": "High-energy podcast lower third: solid dark block wipes in, uppercase name slams up, accent tag pops",
+   "tags": [
+    "lower-third",
+    "overlay",
+    "podcast",
+    "interview",
+    "bold"
+   ],
+   "dimensions": {
+    "width": 1920,
+    "height": 1080
+   },
+   "duration": 4.8
+  },
+  {
+   "name": "lt-clean-bar",
+   "title": "Lower Third — Clean Bar",
+   "description": "Minimal white-card lower third for podcasts/interviews: accent tab, name + role, clip-wipe entrance",
+   "tags": [
+    "lower-third",
+    "overlay",
+    "podcast",
+    "interview"
+   ],
+   "dimensions": {
+    "width": 1920,
+    "height": 1080
+   },
+   "duration": 4.8
+  },
+  {
+   "name": "lt-color-block",
+   "title": "Lower Third — Color Block",
+   "description": "High-energy lower third: bold accent-color block slides in with overshoot, condensed name + mono role",
+   "tags": [
+    "lower-third",
+    "overlay",
+    "podcast",
+    "interview",
+    "bold"
+   ],
+   "dimensions": {
+    "width": 1920,
+    "height": 1080
+   },
+   "duration": 4.8
+  },
+  {
+   "name": "lt-dark-card",
+   "title": "Lower Third — Dark Card",
+   "description": "Charcoal card lower third for bright footage: name, drawn accent underline, role; slide-up entrance",
+   "tags": [
+    "lower-third",
+    "overlay",
+    "podcast",
+    "interview",
+    "dark"
+   ],
+   "dimensions": {
+    "width": 1920,
+    "height": 1080
+   },
+   "duration": 4.8
+  },
+  {
+   "name": "lt-kicker-name",
+   "title": "Lower Third — Kicker Name",
+   "description": "Cardless lower third with an accent eyebrow/kicker tag, heavy name, and a drawn baseline; for footage",
+   "tags": [
+    "lower-third",
+    "overlay",
+    "podcast",
+    "interview",
+    "bold"
+   ],
+   "dimensions": {
+    "width": 1920,
+    "height": 1080
+   },
+   "duration": 4.8
+  },
+  {
+   "name": "lt-mask-reveal",
+   "title": "Lower Third — Mask Reveal",
+   "description": "Cardless lower third: an accent sweep crosses and clip-path-reveals a heavy name, role fades up; for footage",
+   "tags": [
+    "lower-third",
+    "overlay",
+    "podcast",
+    "interview",
+    "bold"
+   ],
+   "dimensions": {
+    "width": 1920,
+    "height": 1080
+   },
+   "duration": 4.8
+  },
+  {
+   "name": "lt-neon-border",
+   "title": "Neon Border",
+   "description": "Two arcs of light travel the edge of a rounded panel and snap corner to corner, trailing a soft three-layer bloom. A lower third for a name and role.",
+   "tags": [
+    "lower-third",
+    "glow",
+    "loop",
+    "video-primitive"
+   ],
+   "dimensions": {
+    "width": 1920,
+    "height": 1080
+   },
+   "duration": 4.8
+  },
+  {
+   "name": "lt-side-rule",
+   "title": "Lower Third — Side Rule",
+   "description": "Cardless lower third with a vertical accent bar; condensed display name + mono role, text-shadowed for footage",
+   "tags": [
+    "lower-third",
+    "overlay",
+    "podcast",
+    "interview",
+    "minimal"
+   ],
+   "dimensions": {
+    "width": 1920,
+    "height": 1080
+   },
+   "duration": 4.8
+  },
+  {
+   "name": "lt-soft-pill",
+   "title": "Lower Third — Soft Pill",
+   "description": "Rounded white pill lower third for podcasts/interviews: status dot, name + role, scale-pop entrance",
+   "tags": [
+    "lower-third",
+    "overlay",
+    "podcast",
+    "interview",
+    "minimal"
+   ],
+   "dimensions": {
+    "width": 1920,
+    "height": 1080
+   },
+   "duration": 4.8
+  },
+  {
+   "name": "lt-stack-bars",
+   "title": "Lower Third — Stack Bars",
+   "description": "Two stacked bars: a dark name bar wipes from the left, an accent role bar wipes from the right",
+   "tags": [
+    "lower-third",
+    "overlay",
+    "podcast",
+    "interview",
+    "bold"
+   ],
+   "dimensions": {
+    "width": 1920,
+    "height": 1080
+   },
+   "duration": 4.8
+  },
+  {
+   "name": "macos-notification",
+   "title": "macOS Notification",
+   "description": "Animated macOS-style notification banner with app icon and message",
+   "tags": [
+    "social",
+    "overlay",
+    "notification"
+   ],
+   "dimensions": {
+    "width": 1920,
+    "height": 1080
+   },
+   "duration": 5
+  },
+  {
+   "name": "macos-tahoe-liquid-glass",
+   "title": "macOS Tahoe Liquid Glass Desktop",
+   "description": "3D MacBook with a macOS Tahoe-style desktop, glass menu bar, Finder window, dock, and cinematic device camera move.",
+   "tags": [
+    "html-in-canvas",
+    "3d",
+    "macos",
+    "tahoe",
+    "gltf"
+   ],
+   "dimensions": {
+    "width": 1920,
+    "height": 1080
+   },
+   "duration": 15
+  },
+  {
+   "name": "marble",
+   "title": "Marble",
+   "description": "Ink-dark veins wind through white in a marbled pattern that slowly shifts. A WebGPU shader from the Shaders library (shaders.com, MIT).",
+   "tags": [
+    "webgpu",
+    "webgpu-shader",
+    "background",
+    "marble",
+    "texture"
+   ],
+   "dimensions": {
+    "width": 1920,
+    "height": 1080
+   },
+   "duration": 2
+  },
+  {
+   "name": "mesh-gradient",
+   "title": "Mesh Gradient",
+   "description": "Soft coral, orange and violet fields blend and drift in a mesh gradient. A WebGPU shader from the Shaders library (shaders.com, MIT).",
+   "tags": [
+    "webgpu",
+    "webgpu-shader",
+    "background",
+    "gradient",
+    "color"
+   ],
+   "dimensions": {
+    "width": 1920,
+    "height": 1080
+   },
+   "duration": 2
+  },
+  {
+   "name": "message-thread-reveal",
+   "title": "Message Thread Reveal",
+   "description": "A full text conversation plays out on a phone - bubbles popping in, typing indicators, a shared link card, emoji, delivered receipts - with the whole thread scrolling up beat by beat until a closing card lands. The complete chat ad-template, measured message by message",
+   "tags": [
+    "showcase",
+    "mock-ui",
+    "chat",
+    "vertical",
+    "ad-template"
+   ],
+   "dimensions": {
+    "width": 1080,
+    "height": 1920
+   },
+   "duration": 25.7667
+  },
+  {
+   "name": "mk-background",
+   "title": "Minimal Gradient Background",
+   "description": "Procedural soft-blob gradient backdrop in a minimalist presentation style: two radial blobs drifting over a base color, with an animatable rounded-card bar mask and optional frosted-glass mode",
+   "tags": [
+    "background",
+    "gradient",
+    "minimal",
+    "professional",
+    "presentation"
+   ],
+   "dimensions": {
+    "width": 1920,
+    "height": 1080
+   },
+   "duration": 10
+  },
+  {
+   "name": "mk-callout-highlight",
+   "title": "Word-Sweep Highlight",
+   "description": "A sentence whose word-by-word emphasis is driven by a single scalar — tween it to sync the highlight with a voiceover",
+   "tags": [
+    "typography",
+    "karaoke",
+    "captions",
+    "minimal"
+   ],
+   "dimensions": {
+    "width": 1920,
+    "height": 1080
+   },
+   "duration": 8
+  },
+  {
+   "name": "mk-clone-wall-transition",
+   "title": "Text Clone Wall Transition",
+   "description": "Overlay transition: a tiled word wall covers the frame, inverts via difference blending, and clears — hard-cut the content beneath while covered",
+   "tags": [
+    "transition",
+    "typography",
+    "wipe"
+   ],
+   "dimensions": {
+    "width": 1920,
+    "height": 1080
+   },
+   "duration": 2.4
+  },
+  {
+   "name": "mk-line-graph",
+   "title": "Minimal Line Graph",
+   "description": "One or two SVG series draw on with dots popping and value labels riding the draw front; dim baseline axis, x-labels, color-dot legend",
+   "tags": [
+    "data-viz",
+    "chart",
+    "graph",
+    "minimal"
+   ],
+   "dimensions": {
+    "width": 1920,
+    "height": 1080
+   },
+   "duration": 7
+  },
+  {
+   "name": "mk-placeholder-grid",
+   "title": "Rounded Media Grid",
+   "description": "N-up rounded-corner media grid (2-up, 3-up, 4-up, 3x2, hero plus two): per-cell inside-scale framing, staggered box-in entrance, slow settle",
+   "tags": [
+    "placeholder",
+    "media",
+    "grid",
+    "minimal"
+   ],
+   "dimensions": {
+    "width": 1920,
+    "height": 1080
+   },
+   "duration": 8
+  },
+  {
+   "name": "mk-progress-stat",
+   "title": "Count-Up Stat Card",
+   "description": "Big-numeral statistic with count-up, label, thin progress track filling to value/max, and caption; light and dark schemes",
+   "tags": [
+    "data-viz",
+    "stat",
+    "minimal"
+   ],
+   "dimensions": {
+    "width": 1920,
+    "height": 1080
+   },
+   "duration": 7
+  },
+  {
+   "name": "mk-specs-list",
+   "title": "Specs Checklist",
+   "description": "Left-aligned specs/traits checklist over footage or a board: rows slide in staggered with an accent underline sweep; light and dark schemes",
+   "tags": [
+    "data-viz",
+    "list",
+    "minimal",
+    "professional"
+   ],
+   "dimensions": {
+    "width": 1920,
+    "height": 1080
+   },
+   "duration": 8
+  },
+  {
+   "name": "nebula",
+   "title": "Nebula",
+   "description": "A small world of pink and blue gas swirls inside a sphere on black. A WebGPU shader from the Shaders library (shaders.com, MIT).",
+   "tags": [
+    "webgpu",
+    "webgpu-shader",
+    "object",
+    "space",
+    "nebula",
+    "sphere"
+   ],
+   "dimensions": {
+    "width": 1920,
+    "height": 1080
+   },
+   "duration": 2
+  },
+  {
+   "name": "news-ticker",
+   "title": "News Ticker",
+   "description": "Premium broadcast-style lower-third ticker with live label, headline ribbon, and scrolling news crawl.",
+   "tags": [
+    "lower-third",
+    "overlay",
+    "news",
+    "ticker"
+   ],
+   "dimensions": {
+    "width": 1920,
+    "height": 1080
+   },
+   "duration": 7
+  },
+  {
+   "name": "notes-reveal",
+   "title": "Notes Reveal",
+   "description": "A personal note is typed character by character in a notes app - caret riding every letter, the page scrolling up on measured settle curves as each line lands - then cuts to a hand-lettered paper card with a marker headline and a ticked checklist",
+   "tags": [
+    "showcase",
+    "mock-ui",
+    "notes",
+    "typing",
+    "vertical",
+    "ad-template"
+   ],
+   "dimensions": {
+    "width": 1080,
+    "height": 1920
+   },
+   "duration": 24.85
+  },
+  {
+   "name": "notification-cascade",
+   "title": "Notification Cascade",
+   "description": "Phone notifications land one after another and stack up the screen, each banner pushing the pile down as it arrives, before the whole stack lifts away into a closing card",
+   "tags": [
+    "showcase",
+    "mock-ui",
+    "notification",
+    "vertical",
+    "ad-template"
+   ],
+   "dimensions": {
+    "width": 1080,
+    "height": 1920
+   },
+   "duration": 14
+  },
+  {
+   "name": "nyc-paris-flight",
+   "title": "NYC Paris Flight",
+   "description": "Apple-style realistic map animation with a plane flying from New York to Paris, marker circle, landing pop, and sound effects.",
+   "tags": [
+    "showcase",
+    "travel",
+    "map",
+    "youtube",
+    "sfx"
+   ],
+   "dimensions": {
+    "width": 1920,
+    "height": 1080
+   },
+   "duration": 6
+  },
+  {
+   "name": "obsidian",
+   "title": "Obsidian",
+   "description": "A dark glass orb catches pink and cyan iridescent light on black. A WebGPU shader from the Shaders library (shaders.com, MIT).",
+   "tags": [
+    "webgpu",
+    "webgpu-shader",
+    "object",
+    "glass",
+    "iridescent",
+    "dark"
+   ],
+   "dimensions": {
+    "width": 1920,
+    "height": 1080
+   },
+   "duration": 2
+  },
+  {
+   "name": "orbit-card",
+   "title": "Orbit Card",
+   "description": "A single feature card orbits a dot sphere on approved Blender camera motion.",
+   "tags": [
+    "3d-motion",
+    "cards",
+    "feature-reveal",
+    "dots",
+    "orbit",
+    "blender-motion",
+    "sphere"
+   ],
+   "dimensions": {
+    "width": 1920,
+    "height": 1080
+   },
+   "duration": 10
+  },
+  {
+   "name": "organic-light-leak-overlay",
+   "title": "Organic Light Leak Overlay",
+   "description": "Finite CSS light-leak overlay for memory beats and motivated transitions",
+   "tags": [
+    "light-leak",
+    "film",
+    "memory",
+    "transition",
+    "overlay",
+    "media-treatment-overlay"
+   ],
+   "dimensions": {
+    "width": 1920,
+    "height": 1080
+   },
+   "duration": 4
+  },
+  {
+   "name": "oscilloscope-trace",
+   "title": "Oscilloscope Trace",
+   "description": "CRT oscilloscope beam sweeping a waveform across a 10x8 graticule, with closed-form phosphor persistence: the tail decays as exp(-age/tau) and brightens where the beam slows",
+   "tags": [
+    "instrument",
+    "data",
+    "showcase",
+    "retro"
+   ],
+   "dimensions": {
+    "width": 1920,
+    "height": 1080
+   },
+   "duration": 6
+  },
+  {
+   "name": "plasma",
+   "title": "Plasma",
+   "description": "Deep violet plasma folds and churns across the whole frame. A WebGPU shader from the Shaders library (shaders.com, MIT).",
+   "tags": [
+    "webgpu",
+    "webgpu-shader",
+    "background",
+    "texture",
+    "plasma",
+    "purple"
+   ],
+   "dimensions": {
+    "width": 1920,
+    "height": 1080
+   },
+   "duration": 2
+  },
+  {
+   "name": "plastic",
+   "title": "Plastic",
+   "description": "A glossy white plastic orb with soft studio reflections, on black. A WebGPU shader from the Shaders library (shaders.com, MIT).",
+   "tags": [
+    "webgpu",
+    "webgpu-shader",
+    "object",
+    "plastic",
+    "material",
+    "white"
+   ],
+   "dimensions": {
+    "width": 1920,
+    "height": 1080
+   },
+   "duration": 2
+  },
+  {
+   "name": "prism",
+   "title": "Prism",
+   "description": "A white beam of light splits into a slowly turning rainbow. A WebGPU shader from the Shaders library (shaders.com, MIT).",
+   "tags": [
+    "webgpu",
+    "webgpu-shader",
+    "background",
+    "light",
+    "prism",
+    "rainbow"
+   ],
+   "dimensions": {
+    "width": 1920,
+    "height": 1080
+   },
+   "duration": 2
+  },
+  {
+   "name": "product-turntable",
+   "title": "Product Turntable",
+   "description": "A product turns a full revolution on a studio plinth in a seamless loop. Drop in a GLB or glTF model, or keep the built-in drink can with your own label.",
+   "tags": [
+    "3d-object",
+    "three-js",
+    "webgl",
+    "product",
+    "turntable",
+    "glb",
+    "loop"
+   ],
+   "dimensions": {
+    "width": 1920,
+    "height": 1080
+   },
+   "duration": 6
+  },
+  {
+   "name": "rack-focus",
+   "title": "Rack Focus",
+   "description": "A focus pull with real aperture bokeh: the focal plane travels from a near subject to a far one, so one resolves as the other blows into hard-edged polygon discs that clip to a cat's eye toward the corners. A focus pull only reads against content at two clearly separated depths, so this block carries its own depth-layered night exterior and puts both subject depths on variables.",
+   "tags": [
+    "webgl",
+    "shader",
+    "camera",
+    "depth",
+    "cinematic",
+    "showcase"
+   ],
+   "dimensions": {
+    "width": 1920,
+    "height": 1080
+   },
+   "duration": 6
+  },
+  {
+   "name": "reddit-post",
+   "title": "Reddit Post Card",
+   "description": "Animated Reddit post card overlay with upvotes and comments",
+   "tags": [
+    "social",
+    "overlay",
+    "reddit"
+   ],
+   "dimensions": {
+    "width": 1920,
+    "height": 1080
+   },
+   "duration": 5
+  },
+  {
+   "name": "ridged-burn",
+   "title": "Ridged Burn",
+   "description": "Shader transition with ridged turbulence burn effect",
+   "tags": [
+    "transition",
+    "shader"
+   ],
+   "dimensions": {
+    "width": 1920,
+    "height": 1080
+   },
+   "duration": 4
+  },
+  {
+   "name": "ripple-waves",
+   "title": "Ripple Waves",
+   "description": "Shader transition with concentric ripple wave distortion",
+   "tags": [
+    "transition",
+    "shader"
+   ],
+   "dimensions": {
+    "width": 1920,
+    "height": 1080
+   },
+   "duration": 4
+  },
+  {
+   "name": "ripples",
+   "title": "Ripples",
+   "description": "Concentric rings ripple outward from the centre, white on black. A WebGPU shader from the Shaders library (shaders.com, MIT).",
+   "tags": [
+    "webgpu",
+    "webgpu-shader",
+    "background",
+    "texture",
+    "rings",
+    "waves",
+    "monochrome"
+   ],
+   "dimensions": {
+    "width": 1920,
+    "height": 1080
+   },
+   "duration": 2
+  },
+  {
+   "name": "sdf-iris",
+   "title": "SDF Iris",
+   "description": "Shader transition with signed distance field iris reveal",
+   "tags": [
+    "transition",
+    "shader"
+   ],
+   "dimensions": {
+    "width": 1920,
+    "height": 1080
+   },
+   "duration": 4
+  },
+  {
+   "name": "share-sheet-carousel",
+   "title": "Share-Sheet Carousel",
+   "description": "A share sheet springs up from the bottom of the phone and cycles previews inside its card on a fast cut rhythm while the blurred ground swaps behind it, ending on an accept tap",
+   "tags": [
+    "showcase",
+    "mock-ui",
+    "share-sheet",
+    "vertical",
+    "ad-template"
+   ],
+   "dimensions": {
+    "width": 1080,
+    "height": 1920
+   },
+   "duration": 7.2333
+  },
+  {
+   "name": "sine-wave",
+   "title": "Sine Wave",
+   "description": "A glowing white sine wave travels across a black frame. A WebGPU shader from the Shaders library (shaders.com, MIT).",
+   "tags": [
+    "webgpu",
+    "webgpu-shader",
+    "background",
+    "wave",
+    "line",
+    "glow"
+   ],
+   "dimensions": {
+    "width": 1920,
+    "height": 1080
+   },
+   "duration": 2
+  },
+  {
+   "name": "slack-notification-ad",
+   "title": "Slack Notification Ad",
+   "description": "A portrait lock screen fills with escalating Slack video requests before HeyGen delivers the payoff",
+   "tags": [
+    "showcase",
+    "mock-ui",
+    "notification",
+    "vertical",
+    "ad-template"
+   ],
+   "dimensions": {
+    "width": 1080,
+    "height": 1920
+   },
+   "duration": 12
+  },
+  {
+   "name": "snow",
+   "title": "Snow",
+   "description": "Seek-safe falling-snow overlay: sparse or dense flakes drift down with size, speed and opacity correlated per flake for depth, radial-masked so the frame center stays clear",
+   "tags": [
+    "snow",
+    "snowfall",
+    "winter",
+    "weather",
+    "overlay",
+    "ambient",
+    "particles",
+    "media-treatment-overlay",
+    "loopable"
+   ],
+   "dimensions": {
+    "width": 1920,
+    "height": 1080
+   },
+   "duration": 6
+  },
+  {
+   "name": "spain-map",
+   "title": "Spain Map",
+   "description": "Animated Spain choropleth by autonomous community with staggered reveals and gradient legend — D3 conic conformal projection",
+   "tags": [
+    "data",
+    "map",
+    "geography",
+    "spain",
+    "europe",
+    "choropleth"
+   ],
+   "dimensions": {
+    "width": 1920,
+    "height": 1080
+   },
+   "duration": 12
+  },
+  {
+   "name": "spiral",
+   "title": "Spiral",
+   "description": "A bold black and white spiral turns in the frame. A WebGPU shader from the Shaders library (shaders.com, MIT).",
+   "tags": [
+    "webgpu",
+    "webgpu-shader",
+    "background",
+    "pattern",
+    "spiral",
+    "monochrome"
+   ],
+   "dimensions": {
+    "width": 1920,
+    "height": 1080
+   },
+   "duration": 2
+  },
+  {
+   "name": "spiral-galaxy",
+   "title": "Spiral Galaxy",
+   "description": "A spiral galaxy seen from outside, turning with real differential rotation: inner stars orbit faster than outer ones, so the arms wind up over the shot instead of spinning rigidly. 20,000 additive GPU sprites, seeded once and solved directly from time, so any frame can be rendered on its own.",
+   "tags": [
+    "hero",
+    "space",
+    "particles",
+    "webgl",
+    "background"
+   ],
+   "dimensions": {
+    "width": 1920,
+    "height": 1080
+   },
+   "duration": 10
+  },
+  {
+   "name": "split-flap-board",
+   "title": "Split-Flap Board",
+   "description": "Solari-style departure board: every cell walks its drum forward through the intervening characters of a fixed alphabet until it lands on its target, so the text resolves as a mechanical cascade instead of a fade.",
+   "tags": [
+    "text",
+    "kinetic",
+    "mechanical",
+    "split-flap",
+    "solari",
+    "departure-board",
+    "reveal"
+   ],
+   "dimensions": {
+    "width": 1920,
+    "height": 1080
+   },
+   "duration": 3.5
+  },
+  {
+   "name": "spotify-card",
+   "title": "Spotify Now Playing",
+   "description": "Animated Spotify now-playing card with album art and progress bar",
+   "tags": [
+    "social",
+    "overlay",
+    "spotify"
+   ],
+   "dimensions": {
+    "width": 1080,
+    "height": 1920
+   },
+   "duration": 5
+  },
+  {
+   "name": "starfield",
+   "title": "Starfield",
+   "description": "Seek-safe night-sky overlay: sparse or dense stars in three size tiers that twinkle and drift in two parallax layers, radial-masked to keep the frame center clear",
+   "tags": [
+    "starfield",
+    "night-sky",
+    "stars",
+    "twinkle",
+    "sky",
+    "weather",
+    "overlay",
+    "ambient",
+    "particles",
+    "media-treatment-overlay",
+    "loopable"
+   ],
+   "dimensions": {
+    "width": 1920,
+    "height": 1080
+   },
+   "duration": 6
+  },
+  {
+   "name": "strands",
+   "title": "Strands",
+   "description": "Thin ribbons of pink and blue light weave across a black field. A WebGPU shader from the Shaders library (shaders.com, MIT).",
+   "tags": [
+    "webgpu",
+    "webgpu-shader",
+    "background",
+    "light",
+    "lines",
+    "ribbons"
+   ],
+   "dimensions": {
+    "width": 1920,
+    "height": 1080
+   },
+   "duration": 2
+  },
+  {
+   "name": "stripes",
+   "title": "Stripes",
+   "description": "Bold black and white diagonal stripes slide across the frame. A WebGPU shader from the Shaders library (shaders.com, MIT).",
+   "tags": [
+    "webgpu",
+    "webgpu-shader",
+    "background",
+    "pattern",
+    "stripes",
+    "monochrome"
+   ],
+   "dimensions": {
+    "width": 1920,
+    "height": 1080
+   },
+   "duration": 2
+  },
+  {
+   "name": "sun-burst",
+   "title": "Sun Burst",
+   "description": "Cream and black rays fan out from the centre and slowly turn. A WebGPU shader from the Shaders library (shaders.com, MIT).",
+   "tags": [
+    "webgpu",
+    "webgpu-shader",
+    "background",
+    "light",
+    "rays",
+    "radial"
+   ],
+   "dimensions": {
+    "width": 1920,
+    "height": 1080
+   },
+   "duration": 2
+  },
+  {
+   "name": "swirl",
+   "title": "Swirl",
+   "description": "Orange and blue color fields swirl and flow into each other across the whole frame. A WebGPU shader from the Shaders library (shaders.com, MIT).",
+   "tags": [
+    "webgpu",
+    "webgpu-shader",
+    "background",
+    "gradient",
+    "flow",
+    "abstract"
+   ],
+   "dimensions": {
+    "width": 1920,
+    "height": 1080
+   },
+   "duration": 2
+  },
+  {
+   "name": "swirl-vortex",
+   "title": "Swirl Vortex",
+   "description": "Shader transition with swirling vortex distortion",
+   "tags": [
+    "transition",
+    "shader"
+   ],
+   "dimensions": {
+    "width": 1920,
+    "height": 1080
+   },
+   "duration": 4
+  },
+  {
+   "name": "thermal-distortion",
+   "title": "Thermal Distortion",
+   "description": "Shader transition with heat haze thermal distortion",
+   "tags": [
+    "transition",
+    "shader"
+   ],
+   "dimensions": {
+    "width": 1920,
+    "height": 1080
+   },
+   "duration": 4
+  },
+  {
+   "name": "thin-film",
+   "title": "Thin Film",
+   "description": "An orb's rim shimmers with soap-bubble iridescence on black. A WebGPU shader from the Shaders library (shaders.com, MIT).",
+   "tags": [
+    "webgpu",
+    "webgpu-shader",
+    "object",
+    "iridescent",
+    "bubble",
+    "rainbow"
+   ],
+   "dimensions": {
+    "width": 1920,
+    "height": 1080
+   },
+   "duration": 2
+  },
+  {
+   "name": "thread-message-stack",
+   "title": "Thread Message Stack",
+   "description": "A source-owned editable conversation stack with arbitrary incoming and outgoing messages",
+   "tags": [
+    "social",
+    "conversation",
+    "messages"
+   ],
+   "dimensions": {
+    "width": 1920,
+    "height": 1080
+   },
+   "duration": 8
+  },
+  {
+   "name": "tiktok-follow",
+   "title": "TikTok Follow",
+   "description": "Animated TikTok follow overlay with profile card and follow button",
+   "tags": [
+    "social",
+    "overlay",
+    "tiktok"
+   ],
+   "dimensions": {
+    "width": 1080,
+    "height": 1920
+   },
+   "duration": 4.5
+  },
+  {
+   "name": "transitions-3d",
+   "title": "3D Transitions",
+   "description": "Showcase of 3D perspective flip and rotate transitions",
+   "tags": [
+    "transition",
+    "showcase"
+   ],
+   "dimensions": {
+    "width": 1920,
+    "height": 1080
+   },
+   "duration": 11
+  },
+  {
+   "name": "transitions-blur",
+   "title": "Blur Transitions",
+   "description": "Showcase of blur-based transitions between scenes",
+   "tags": [
+    "transition",
+    "showcase"
+   ],
+   "dimensions": {
+    "width": 1920,
+    "height": 1080
+   },
+   "duration": 20
+  },
+  {
+   "name": "transitions-cover",
+   "title": "Cover Transitions",
+   "description": "Showcase of cover/uncover slide transitions",
+   "tags": [
+    "transition",
+    "showcase"
+   ],
+   "dimensions": {
+    "width": 1920,
+    "height": 1080
+   },
+   "duration": 21
+  },
+  {
+   "name": "transitions-destruction",
+   "title": "Destruction Transitions",
+   "description": "Showcase of destructive break-apart transitions",
+   "tags": [
+    "transition",
+    "showcase"
+   ],
+   "dimensions": {
+    "width": 1920,
+    "height": 1080
+   },
+   "duration": 14
+  },
+  {
+   "name": "transitions-dissolve",
+   "title": "Dissolve Transitions",
+   "description": "Showcase of dissolve and fade transitions",
+   "tags": [
+    "transition",
+    "showcase",
+    "crossfade"
+   ],
+   "dimensions": {
+    "width": 1920,
+    "height": 1080
+   },
+   "duration": 24
+  },
+  {
+   "name": "transitions-distortion",
+   "title": "Distortion Transitions",
+   "description": "Showcase of warp and distortion transitions",
+   "tags": [
+    "transition",
+    "showcase"
+   ],
+   "dimensions": {
+    "width": 1920,
+    "height": 1080
+   },
+   "duration": 21
+  },
+  {
+   "name": "transitions-grid",
+   "title": "Grid Transitions",
+   "description": "Showcase of grid-based tile transitions",
+   "tags": [
+    "transition",
+    "showcase"
+   ],
+   "dimensions": {
+    "width": 1920,
+    "height": 1080
+   },
+   "duration": 11
+  },
+  {
+   "name": "transitions-light",
+   "title": "Light Transitions",
+   "description": "Showcase of light-based glow and flash transitions",
+   "tags": [
+    "transition",
+    "showcase"
+   ],
+   "dimensions": {
+    "width": 1920,
+    "height": 1080
+   },
+   "duration": 21
+  },
+  {
+   "name": "transitions-mechanical",
+   "title": "Mechanical Transitions",
+   "description": "Showcase of mechanical shutter and iris transitions",
+   "tags": [
+    "transition",
+    "showcase"
+   ],
+   "dimensions": {
+    "width": 1920,
+    "height": 1080
+   },
+   "duration": 15
+  },
+  {
+   "name": "transitions-other",
+   "title": "Other Transitions",
+   "description": "Showcase of miscellaneous creative transitions",
+   "tags": [
+    "transition",
+    "showcase"
+   ],
+   "dimensions": {
+    "width": 1920,
+    "height": 1080
+   },
+   "duration": 20
+  },
+  {
+   "name": "transitions-push",
+   "title": "Push Transitions",
+   "description": "Showcase of push and slide transitions",
+   "tags": [
+    "transition",
+    "showcase"
+   ],
+   "dimensions": {
+    "width": 1920,
+    "height": 1080
+   },
+   "duration": 24
+  },
+  {
+   "name": "transitions-radial",
+   "title": "Radial Transitions",
+   "description": "Showcase of radial wipe and reveal transitions",
+   "tags": [
+    "transition",
+    "showcase"
+   ],
+   "dimensions": {
+    "width": 1920,
+    "height": 1080
+   },
+   "duration": 20
+  },
+  {
+   "name": "transitions-scale",
+   "title": "Scale Transitions",
+   "description": "Showcase of scale and zoom transitions",
+   "tags": [
+    "transition",
+    "showcase"
+   ],
+   "dimensions": {
+    "width": 1920,
+    "height": 1080
+   },
+   "duration": 15
+  },
+  {
+   "name": "ui-3d-reveal",
+   "title": "3D UI Reveal",
+   "description": "Perspective 3D reveal animation for UI elements",
+   "tags": [
+    "showcase",
+    "3d",
+    "reveal"
+   ],
+   "dimensions": {
+    "width": 1920,
+    "height": 1080
+   },
+   "duration": 13
+  },
+  {
+   "name": "us-map",
+   "title": "US Map",
+   "description": "Animated US choropleth map with staggered state reveals, value labels, and gradient legend — pure inline SVG with GSAP",
+   "tags": [
+    "data",
+    "map",
+    "geography",
+    "usa",
+    "choropleth"
+   ],
+   "dimensions": {
+    "width": 1920,
+    "height": 1080
+   },
+   "duration": 12
+  },
+  {
+   "name": "us-map-bubble",
+   "title": "US Bubble Map",
+   "description": "Animated US bubble map with proportional city markers, value callouts, and connection lines — composable with us-map",
+   "tags": [
+    "data",
+    "map",
+    "geography",
+    "usa",
+    "bubble",
+    "cities"
+   ],
+   "dimensions": {
+    "width": 1920,
+    "height": 1080
+   },
+   "duration": 12
+  },
+  {
+   "name": "us-map-flow",
+   "title": "US Flow Map",
+   "description": "Animated connection arcs between US cities over a base map — composable origin-destination flow visualization",
+   "tags": [
+    "data",
+    "map",
+    "geography",
+    "usa",
+    "flow",
+    "connections",
+    "arcs"
+   ],
+   "dimensions": {
+    "width": 1920,
+    "height": 1080
+   },
+   "duration": 12
+  },
+  {
+   "name": "us-map-hex",
+   "title": "US Hex Grid Map",
+   "description": "Animated hexagonal tile grid map — each state as an equal-weight hex with data fill and abbreviation label",
+   "tags": [
+    "data",
+    "map",
+    "geography",
+    "usa",
+    "hexgrid",
+    "tilegrid"
+   ],
+   "dimensions": {
+    "width": 1920,
+    "height": 1080
+   },
+   "duration": 10
+  },
+  {
+   "name": "vfx-anamorphic-flare",
+   "title": "Anamorphic Streak Flare",
+   "description": "A drifting field of bright points, each one throwing the long horizontal blue-violet streak a real anamorphic cinema lens produces. Built from the measured filter constants: a 0.3 high-pass, 80 horizontal taps at quarter resolution, a samples/3 gain and a 0x7a8aff tint.",
+   "tags": [
+    "vfx",
+    "background",
+    "showcase",
+    "optical",
+    "canvas"
+   ],
+   "dimensions": {
+    "width": 1920,
+    "height": 1080
+   },
+   "duration": 10
+  },
+  {
+   "name": "vfx-iphone-device",
+   "title": "iPhone & MacBook 3D Showcase",
+   "description": "Real GLTF iPhone 15 Pro Max and MacBook Pro models with live HTML-in-Canvas screen content, morphing glass lens, product review camera choreography, and 360° turntable.",
+   "tags": [
+    "html-in-canvas",
+    "3d",
+    "device",
+    "iphone",
+    "macbook",
+    "gltf"
+   ],
+   "dimensions": {
+    "width": 1920,
+    "height": 1080
+   },
+   "duration": 15
+  },
+  {
+   "name": "vfx-liquid-background",
+   "title": "Liquid Background",
+   "description": "Organic liquid simulation with vertex displacement on a subdivided plane. HTML content floats above rippling fluid surface with real-time wave dynamics.",
+   "tags": [
+    "html-in-canvas",
+    "liquid",
+    "webgl",
+    "displacement",
+    "background"
+   ],
+   "dimensions": {
+    "width": 1920,
+    "height": 1080
+   },
+   "duration": 12
+  },
+  {
+   "name": "vfx-liquid-glass",
+   "title": "Liquid Glass",
+   "description": "VFX composition block",
+   "tags": [
+    "html-in-canvas",
+    "webgl"
+   ],
+   "dimensions": {
+    "width": 1920,
+    "height": 1080
+   },
+   "duration": 20
+  },
+  {
+   "name": "vfx-magnetic",
+   "title": "Magnetic",
+   "description": "VFX composition block",
+   "tags": [
+    "html-in-canvas",
+    "webgl"
+   ],
+   "dimensions": {
+    "width": 1920,
+    "height": 1080
+   },
+   "duration": 15
+  },
+  {
+   "name": "vfx-portal",
+   "title": "Portal",
+   "description": "VFX composition block",
+   "tags": [
+    "html-in-canvas",
+    "webgl"
+   ],
+   "dimensions": {
+    "width": 1920,
+    "height": 1080
+   },
+   "duration": 10
+  },
+  {
+   "name": "vfx-shatter",
+   "title": "Shatter",
+   "description": "VFX composition block",
+   "tags": [
+    "html-in-canvas",
+    "webgl"
+   ],
+   "dimensions": {
+    "width": 1920,
+    "height": 1080
+   },
+   "duration": 12
+  },
+  {
+   "name": "vfx-text-cursor",
+   "title": "VFX Text Cursor",
+   "description": "Dramatic text reveal with cursor glow, chromatic shadow rays, and directional lighting on a black stage. Canvas-based shader post-processing with spectral color edges.",
+   "tags": [
+    "html-in-canvas",
+    "text",
+    "shader",
+    "cursor",
+    "chromatic"
+   ],
+   "dimensions": {
+    "width": 1920,
+    "height": 1080
+   },
+   "duration": 8
+  },
+  {
+   "name": "voronoi",
+   "title": "Voronoi",
+   "description": "Magenta cells with glowing blue centres shift and reshape across the frame. A WebGPU shader from the Shaders library (shaders.com, MIT).",
+   "tags": [
+    "webgpu",
+    "webgpu-shader",
+    "background",
+    "pattern",
+    "cells",
+    "voronoi"
+   ],
+   "dimensions": {
+    "width": 1920,
+    "height": 1080
+   },
+   "duration": 2
+  },
+  {
+   "name": "vpn-youtube-spot",
+   "title": "VPN YouTube Spot",
+   "description": "Snappy Apple-style YouTube insert showing a phone finding and installing a friendly VPN app with sound effects.",
+   "tags": [
+    "app",
+    "showcase",
+    "youtube",
+    "sfx"
+   ],
+   "dimensions": {
+    "width": 1920,
+    "height": 1080
+   },
+   "duration": 7
+  },
+  {
+   "name": "water",
+   "title": "Water",
+   "description": "A sphere of wind-rippled water reflecting a blue sky, on black. A WebGPU shader from the Shaders library (shaders.com, MIT).",
+   "tags": [
+    "webgpu",
+    "webgpu-shader",
+    "orb",
+    "water",
+    "material",
+    "blue"
+   ],
+   "dimensions": {
+    "width": 1920,
+    "height": 1080
+   },
+   "duration": 2
+  },
+  {
+   "name": "waveform",
+   "title": "Waveform",
+   "description": "Equalizer bars in a blue to pink gradient pulse across the middle of the frame, like an audio visualizer. A WebGPU shader from the Shaders library (shaders.com, MIT).",
+   "tags": [
+    "webgpu",
+    "webgpu-shader",
+    "audio",
+    "music",
+    "visualizer",
+    "bars"
+   ],
+   "dimensions": {
+    "width": 1920,
+    "height": 1080
+   },
+   "duration": 2
+  },
+  {
+   "name": "week-in-merges",
+   "title": "Week in Merges",
+   "description": "Each author's avatar bounces across their row at a speed set by how many pull requests they merged",
+   "tags": [
+    "data",
+    "chart",
+    "ranking",
+    "leaderboard"
+   ],
+   "dimensions": {
+    "width": 1080,
+    "height": 1350
+   },
+   "duration": 16
+  },
+  {
+   "name": "weight-wave",
+   "title": "Weight Wave",
+   "description": "A crest of thickness travels along a headline: each character swells from light to black and leans forward as the wave passes, driven by the wght and slnt variable-font axes rather than by transforms.",
+   "tags": [
+    "typography",
+    "kinetic-type",
+    "title",
+    "variable-font",
+    "text"
+   ],
+   "dimensions": {
+    "width": 1920,
+    "height": 1080
+   },
+   "duration": 6
+  },
+  {
+   "name": "whip-pan",
+   "title": "Whip Pan",
+   "description": "Shader transition simulating a fast camera whip pan",
+   "tags": [
+    "transition",
+    "shader"
+   ],
+   "dimensions": {
+    "width": 1920,
+    "height": 1080
+   },
+   "duration": 4
+  },
+  {
+   "name": "wireframe-portal-title",
+   "title": "Wireframe Portal Title",
+   "description": "A wireframe portal bursts open, the title comes through, then its letters swap into a second phrase.",
+   "tags": [
+    "3d-motion",
+    "title-card",
+    "wireframe",
+    "portal",
+    "burst",
+    "typography",
+    "post-processing",
+    "phrase-swap"
+   ],
+   "dimensions": {
+    "width": 1920,
+    "height": 1080
+   },
+   "duration": 8
+  },
+  {
+   "name": "world-map",
+   "title": "World Map",
+   "description": "Animated world choropleth with country-by-country reveal, tooltip labels, and rotating globe inset — D3 Natural Earth projection",
+   "tags": [
+    "data",
+    "map",
+    "geography",
+    "world",
+    "choropleth"
+   ],
+   "dimensions": {
+    "width": 1920,
+    "height": 1080
+   },
+   "duration": 14
+  },
+  {
+   "name": "worley-noise",
+   "title": "Worley Noise",
+   "description": "A field of drifting cells, light at their centres and dark at their edges. A WebGPU shader from the Shaders library (shaders.com, MIT).",
+   "tags": [
+    "webgpu",
+    "webgpu-shader",
+    "background",
+    "texture",
+    "noise",
+    "cells",
+    "monochrome"
+   ],
+   "dimensions": {
+    "width": 1920,
+    "height": 1080
+   },
+   "duration": 2
+  },
+  {
+   "name": "x-post",
+   "title": "X Post Card",
+   "description": "Animated X/Twitter post card overlay with engagement metrics",
+   "tags": [
+    "social",
+    "overlay",
+    "twitter"
+   ],
+   "dimensions": {
+    "width": 1920,
+    "height": 1080
+   },
+   "duration": 5
+  },
+  {
+   "name": "yt-comment-card",
+   "title": "Comment Cards",
+   "description": "Social comments typing on over footage: avatar pop, username and time, per-character typewriter, likes row; image avatars or initials chips",
+   "tags": [
+    "social",
+    "comments",
+    "creator",
+    "overlay"
+   ],
+   "dimensions": {
+    "width": 1920,
+    "height": 1080
+   },
+   "duration": 8
+  },
+  {
+   "name": "yt-lcd-background",
+   "title": "Scanline Board Background",
+   "description": "Textured paper board: scanlines with slow drift, optional pixel grid, static grain, and display text with a blur-focus entrance and chromatic-fringe title",
+   "tags": [
+    "background",
+    "texture",
+    "creator"
+   ],
+   "dimensions": {
+    "width": 1920,
+    "height": 1080
+   },
+   "duration": 10
+  },
+  {
+   "name": "yt-logo-intro",
+   "title": "Logo Intro Sequence",
+   "description": "Logo stamp pops on a lined board, a kicker line gives way to the title with an accent arrow chip; seeded line distortion",
+   "tags": [
+    "logo",
+    "intro",
+    "creator"
+   ],
+   "dimensions": {
+    "width": 1920,
+    "height": 1080
+   },
+   "duration": 6
+  },
+  {
+   "name": "yt-lower-third",
+   "title": "YouTube Lower Third",
+   "description": "Animated YouTube subscribe lower third with avatar and channel info",
+   "tags": [
+    "social",
+    "overlay",
+    "youtube"
+   ],
+   "dimensions": {
+    "width": 1920,
+    "height": 1080
+   },
+   "duration": 4.5
+  },
+  {
+   "name": "yt-prism-title",
+   "title": "Chromatic Fringe Title",
+   "description": "Display title on a transparent root: blur-focus entrance, red/blue fringe that settles then breathes, perspective bow, slow scale drift",
+   "tags": [
+    "typography",
+    "title-card",
+    "creator"
+   ],
+   "dimensions": {
+    "width": 1920,
+    "height": 1080
+   },
+   "duration": 6
+  },
+  {
+   "name": "yt-vertical-fill",
+   "title": "Vertical Media Filler",
+   "description": "Portrait media filling a widescreen frame via blurred-scale, mirror, or copy side fills; grid texture and foreground contrast lift (images inside the block; keep live footage in the host)",
+   "tags": [
+    "placeholder",
+    "vertical",
+    "media"
+   ],
+   "dimensions": {
+    "width": 1920,
+    "height": 1080
+   },
+   "duration": 8
+  }
+ ]
+}

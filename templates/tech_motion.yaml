@@ -1,0 +1,24 @@
+# TECH_MOTION — perfil padrão, derivado diretamente da referência.
+# Dark UI + verde neon, headline cinética palavra-a-palavra, HUD, cards, dados.
+# Herda tudo de ../theme.yaml; aqui ficam só as escolhas específicas do perfil.
+name: TECH_MOTION
+description: >
+  Linguagem tecnológica, cinematográfica e minimalista: preto + verde neon, glow controlado,
+  tipografia cinética sincronizada à fala, motion scenes de interface e visualização de dados.
+
+captions:
+  mode: kinetic_phrase
+  ghost_upcoming: true
+
+motion:
+  layout: full
+  scene_background: dark_grid
+  speaker_pip: false
+  particles: true
+
+hud:
+  enabled: true
+  scene_label: "MOTION"
+
+semantic:
+  extra_terms: [claude, ia, automação, python, código, dados, render, motion, prompt]

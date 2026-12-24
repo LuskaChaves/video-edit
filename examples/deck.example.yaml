@@ -1,0 +1,169 @@
+# Roteiro de apresentação (modo apresentação da skill /video-edit)
+#   python scripts/present.py examples/deck.example.yaml --stage preview
+#   python scripts/present.py examples/deck.example.yaml --format vertical --project deck_reel
+# Caminhos relativos partem desta pasta. `say` = fala da cena (voz-guia TTS ou sua narração gravada).
+# Tempos podem ser sincronizados à fala com "@palavra" (ex.: recommend_at: "@recomendada").
+# Dentro de { } (estilo em linha), ponha entre aspas textos com vírgula: tag: "A · Ø 1,50 m".
+
+title: Alternativas de drenagem — BR-000 km 142
+style: tech_motion           # tech_motion | engineering | road_engineering | cinematic | corporate | high_retention
+format: landscape            # landscape (16:9) | vertical (9:16) | square | portrait
+fps: 60                      # 30 ou 60
+narration: tts               # tts (voz-guia local) | none (só música) | minha_narracao.wav
+music: auto                  # auto (trilha gerada) | none | caminho.mp3
+captions: auto               # auto: legenda no 9:16, sem legenda no 16:9 | true | false | minimal | kinetic_phrase
+brand: {handle: "@seu.perfil", tagline: "ENGENHARIA RODOVIÁRIA · DADOS · IA"}
+# primary: "#00B4FF"         # troque a cor de destaque da apresentação inteira
+
+scenes:
+  # abertura em HyperFrames (HTML + GSAP): partículas montam a palavra — ver references/hyperframes.md
+  - type: html
+    template: logo_sting
+    variables:
+      wordmark: DRENAGEM
+      tagline: "BR-000 · KM 142 · ESTUDO DE ALTERNATIVAS"
+    say: Este é o estudo de alternativas para a drenagem do quilômetro cento e quarenta e dois da BR cento e dezesseis.
+
+  - type: media
+    kicker: situação atual
+    heading: O trecho hoje
+    path: test_input/assets/drone_rodovia_br000.mp4
+    label: km 142 · vista de drone
+    say: Hoje, a água da chuva escoa pela pista e se acumula no ponto baixo, perto do bueiro existente.
+
+  - type: map
+    kicker: localização
+    heading: Ponto crítico em declive
+    kml: test_input/assets/trecho_br000.kml
+    say: O ponto crítico fica no quilômetro cento e quarenta e dois, num trecho em declive.
+
+  - type: callouts
+    kicker: diagnóstico
+    heading: O que o projeto mostra
+    path: test_input/assets/tela_projeto_civil3d_bueiro.png
+    items:
+      - {x: 0.645, y: 0.535, label: Bueiro existente, sub: "BSTC Ø 1,00 m", t: "@bueiro"}
+      - {x: 0.36, y: 0.76, label: Ponto baixo, sub: recebe toda a bacia, t: "@ponto"}
+    say: No projeto, o bueiro atual tem um metro de diâmetro, e o ponto baixo recebe toda a contribuição da bacia.
+
+  - type: terminal
+    kicker: cálculo
+    heading: Vazão pelo método racional
+    title: "claude · ~/drenagem_km142"
+    header: {app: claude, name: Claude Code, subtitle: "~/drenagem_km142"}
+    lines:
+      - {t: 1.0, kind: prompt, text: calcula a vazão do bueiro do km 142 pelo método racional}
+      - {t: 1.5, kind: tool, text: "Read(planta_drenagem.pdf · bacia de contribuição)"}
+      - {t: 1.9, kind: row, cols: ["C  escoamento", "0,70"], tags: [{text: asfalto + talude, color: info}]}
+      - {t: 2.3, kind: row, cols: ["i  chuva TR 25", "120 mm/h"], tags: [{text: curva IDF, color: warning}]}
+      - {t: 2.7, kind: row, cols: ["A  bacia", "0,133 km²"], tags: [{text: QGIS, color: primary}]}
+      - {t: 3.3, kind: chips, chips: [{text: "C × i × A"}, "/", {text: "3,6"}, "=", {text: "3,10 m³/s", color: negative}]}
+      - {t: 4.2, kind: ok, text: "Q = 3,10 m³/s  →  bueiro atual comporta 1,9 m³/s"}
+    say: A vazão foi calculada pelo método racional, com chuva de cento e vinte milímetros por hora e uma bacia de treze hectares.
+
+  - type: kpis
+    kicker: os números
+    heading: O bueiro atual não comporta a vazão
+    items:
+      - {value: 3.1, suffix: " m³/s", label: vazão de projeto}
+      - {value: 1.9, suffix: " m³/s", label: capacidade atual, color: negative}
+      - {value: 39, suffix: "%", label: déficit hidráulico, color: warning}
+    say: A vazão de projeto é de três vírgula um metros cúbicos por segundo, mas o bueiro atual só comporta um vírgula nove.
+
+  # bloco do catálogo HyperFrames (python scripts/hf_blocks.py info split-flap-board): painel de aeroporto como capítulo
+  - type: html
+    block: split-flap-board
+    kicker: "02 · três caminhos possíveis"
+    variables: {boardText: ALTERNATIVAS, cellCount: 12}
+    vertical: {crop: [0.03, 0.3, 0.97, 0.7], scale: 0.8}   # no 9:16: só a fileira de letras (sem a moldura vazia em cima/embaixo)
+    say: Avaliamos três alternativas.
+
+  # alternativas em cards 3D reais (HyperFrames); a versão só-Python é `type: alternatives` (option_cards)
+  - type: html
+    template: cards_3d
+    kicker: alternativas
+    heading: Três soluções para o mesmo ponto
+    variables:
+      items: "Bueiro simples;R$ 1,2 mi;A · Ø 1,50 m|Bueiro duplo;R$ 1,8 mi;B · 2 × Ø 1,20 m|Galeria celular;R$ 2,9 mi;C · 2,0 × 2,0 m"
+      highlight: 1
+      badge: RECOMENDADA
+      kicker: ""
+      y: 0.56
+      highlight_at: "@recomendada"
+    say: A alternativa A troca o bueiro por um maior. A B usa dois bueiros em paralelo. E a C constrói uma galeria celular. A alternativa recomendada é a B.
+
+  - type: matrix
+    kicker: decisão
+    heading: Matriz de critérios
+    options: [A, B, C]
+    criteria: [Custo, Prazo de obra, Capacidade hidráulica, Interferência no tráfego, Manutenção]
+    scores: [[5, 4, 2], [5, 4, 2], [2, 4, 5], [4, 4, 2], [3, 4, 4]]
+    say: Na matriz de decisão, a alternativa B tem o melhor equilíbrio entre custo, prazo e capacidade.
+
+  - type: bars
+    kicker: custo estimado
+    heading: Investimento por alternativa
+    items: [{label: A · Bueiro simples, value: 1.2}, {label: B · Bueiro duplo, value: 1.8}, {label: C · Galeria celular, value: 2.9}]
+    prefix: "R$ "
+    suffix: " mi"
+    say: Em custo, a alternativa A é a mais barata, mas não resolve a vazão com folga.
+
+  - type: schedule
+    kicker: cronograma
+    heading: Sete meses do projeto à obra
+    unit: mês
+    phases:
+      - {name: Projeto executivo, start: 0, end: 2}
+      - {name: Licenciamento, start: 1, end: 3}
+      - {name: Mobilização, start: 3, end: 4}
+      - {name: Obra (meia pista), start: 4, end: 7}
+    milestones: [{at: 7}]
+    say: O cronograma prevê sete meses, com a obra feita em meia pista nos últimos três.
+
+  - type: window
+    kicker: projeto
+    heading: Modelado no Civil 3D
+    path: test_input/assets/tela_projeto_civil3d_bueiro.png
+    app: civil 3d
+    title: drenagem_km142.dwg
+    zoom: [{t: 1.2, region: [0.42, 0.3, 0.92, 0.75], dur: 0.8}]
+    cutouts: [{t: "@bueiro", region: [0.58, 0.45, 0.82, 0.62], scale: 1.7, label: bueiro duplo, to: [0.72, 0.62]}]
+    say: O projeto foi modelado no Civil 3D, com o novo bueiro duplo no ponto baixo.
+
+  - type: logos
+    kicker: ferramentas
+    heading: Como o estudo foi feito
+    items: [Civil 3D, QGIS, Python, Excel, Google Earth]
+    say: O estudo usou Civil 3D, QGIS, Python e Excel.
+
+  - type: pros_cons
+    kicker: alternativa B
+    heading: Por que o bueiro duplo
+    pros: [Folga hidráulica de 25%, Mantém o greide da pista, Obra em meia pista]
+    cons: [Custo 50% maior que a A, Duas travessias para manter]
+    say: A alternativa B traz folga hidráulica e mantém o greide, com custo cinquenta por cento maior que a A.
+
+  # bloco do catálogo: ficha técnica (só valores que já estão no estudo); `config` entra no CONFIG do bloco
+  - type: html
+    block: mk-specs-list
+    kicker: alternativa B
+    heading: Ficha da solução recomendada
+    config:
+      rows:
+        - {label: Solução, value: Bueiro duplo}
+        - {label: Seção, value: "2 × Ø 1,20 m"}
+        - {label: Custo estimado, value: "R$ 1,8 mi"}
+        - {label: Prazo, value: 7 meses}
+        - {label: Folga hidráulica, value: 25%}
+      lineWidth: 760
+    vertical: {crop: [0.04, 0.2, 0.56, 0.8]}   # no 9:16 mostra só a coluna (maior)
+    say: Resumindo a alternativa B, dois bueiros de um metro e vinte, um vírgula oito milhão de reais e sete meses do projeto à obra.
+
+  - type: statement
+    text: Mais capacidade, menos risco de alagamento.
+    highlight: [capacidade, risco]
+    say: Mais capacidade, menos risco de alagamento.
+
+  - type: end
+    subtitle: ENGENHARIA RODOVIÁRIA · DADOS · IA
+    say: Quer o estudo completo? Segue o perfil.

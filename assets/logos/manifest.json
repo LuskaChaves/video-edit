@@ -1,0 +1,128 @@
+{
+ "python": {
+  "name": "Python",
+  "source": "https://cdn.jsdelivr.net/npm/simple-icons@latest/icons/python.svg",
+  "license": "CC0 (Simple Icons); marca de seu titular",
+  "bytes": 1518
+ },
+ "qgis": {
+  "name": "QGIS",
+  "source": "https://cdn.jsdelivr.net/npm/simple-icons@latest/icons/qgis.svg",
+  "license": "CC0 (Simple Icons); marca de seu titular",
+  "bytes": 544
+ },
+ "autocad": {
+  "name": "AutoCAD",
+  "source": "https://cdn.jsdelivr.net/npm/simple-icons@latest/icons/autocad.svg",
+  "license": "CC0 (Simple Icons); marca de seu titular",
+  "bytes": 468
+ },
+ "googleearth": {
+  "name": "Google Earth",
+  "source": "https://cdn.jsdelivr.net/npm/simple-icons@latest/icons/googleearth.svg",
+  "license": "CC0 (Simple Icons); marca de seu titular",
+  "bytes": 718
+ },
+ "microsoftexcel": {
+  "name": "Excel",
+  "source": "https://cdn.jsdelivr.net/npm/simple-icons@latest/icons/microsoftexcel.svg",
+  "license": "CC0 (Simple Icons); marca de seu titular",
+  "bytes": 563
+ },
+ "claude": {
+  "name": "Claude",
+  "source": "https://cdn.jsdelivr.net/npm/simple-icons@latest/icons/claude.svg",
+  "license": "CC0 (Simple Icons); marca de seu titular",
+  "bytes": 1921
+ },
+ "openai": {
+  "name": "ChatGPT",
+  "source": "https://cdn.jsdelivr.net/npm/simple-icons@latest/icons/openai.svg",
+  "license": "CC0 (Simple Icons); marca de seu titular",
+  "bytes": 1570
+ },
+ "github": {
+  "name": "GitHub",
+  "source": "https://cdn.jsdelivr.net/npm/simple-icons@latest/icons/github.svg",
+  "license": "CC0 (Simple Icons); marca de seu titular",
+  "bytes": 822
+ },
+ "ffmpeg": {
+  "name": "FFmpeg",
+  "source": "https://cdn.jsdelivr.net/npm/simple-icons@latest/icons/ffmpeg.svg",
+  "license": "CC0 (Simple Icons); marca de seu titular",
+  "bytes": 419
+ },
+ "adobeaftereffects": {
+  "name": "After Effects",
+  "source": "https://cdn.jsdelivr.net/npm/simple-icons@latest/icons/adobeaftereffects.svg",
+  "license": "CC0 (Simple Icons); marca de seu titular",
+  "bytes": 1530
+ },
+ "blender": {
+  "name": "Blender",
+  "source": "https://cdn.jsdelivr.net/npm/simple-icons@latest/icons/blender.svg",
+  "license": "CC0 (Simple Icons); marca de seu titular",
+  "bytes": 1294
+ },
+ "sketchup": {
+  "name": "SketchUp",
+  "source": "https://cdn.jsdelivr.net/npm/simple-icons@latest/icons/sketchup.svg",
+  "license": "CC0 (Simple Icons); marca de seu titular",
+  "bytes": 842
+ },
+ "youtube": {
+  "name": "YouTube",
+  "source": "https://cdn.jsdelivr.net/npm/simple-icons@latest/icons/youtube.svg",
+  "license": "CC0 (Simple Icons); marca de seu titular",
+  "bytes": 459
+ },
+ "instagram": {
+  "name": "Instagram",
+  "source": "https://cdn.jsdelivr.net/npm/simple-icons@latest/icons/instagram.svg",
+  "license": "CC0 (Simple Icons); marca de seu titular",
+  "bytes": 2101
+ },
+ "autodesk": {
+  "name": "Autodesk",
+  "source": "https://cdn.jsdelivr.net/npm/simple-icons@latest/icons/autodesk.svg",
+  "license": "CC0 (Simple Icons); marca de seu titular",
+  "bytes": 303
+ },
+ "powerbi": {
+  "name": "Power BI",
+  "source": "https://cdn.jsdelivr.net/npm/simple-icons@latest/icons/powerbi.svg",
+  "license": "CC0 (Simple Icons); marca de seu titular",
+  "bytes": 330
+ },
+ "jupyter": {
+  "name": "Jupyter",
+  "source": "https://cdn.jsdelivr.net/npm/simple-icons@latest/icons/jupyter.svg",
+  "license": "CC0 (Simple Icons); marca de seu titular",
+  "bytes": 899
+ },
+ "numpy": {
+  "name": "NumPy",
+  "source": "https://cdn.jsdelivr.net/npm/simple-icons@latest/icons/numpy.svg",
+  "license": "CC0 (Simple Icons); marca de seu titular",
+  "bytes": 775
+ },
+ "mathworks": {
+  "name": "MATLAB",
+  "source": "https://cdn.jsdelivr.net/npm/simple-icons@latest/icons/mathworks.svg",
+  "license": "CC0 (Simple Icons); marca de seu titular",
+  "bytes": 995
+ },
+ "arcgis": {
+  "name": "ArcGIS",
+  "source": "https://cdn.jsdelivr.net/npm/simple-icons@latest/icons/arcgis.svg",
+  "license": "CC0 (Simple Icons); marca de seu titular",
+  "bytes": 1479
+ },
+ "modelcontextprotocol": {
+  "name": "MCP",
+  "source": "https://cdn.jsdelivr.net/npm/simple-icons@latest/icons/modelcontextprotocol.svg",
+  "license": "CC0 (Simple Icons); marca de seu titular",
+  "bytes": 939
+ }
+}

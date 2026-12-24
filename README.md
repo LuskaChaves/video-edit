@@ -1,5 +1,7 @@
 # /video-edit: seu vídeo editado pelo Claude Code
 
+![Quatro vídeos feitos com a skill, rodando lado a lado: um túnel em 3D, uma pessoa falando com animações em volta, uma grua e uma área de escape](docs/img/destaque.webp)
+
 Uma skill para o [Claude Code](https://claude.com/claude-code). Você entrega uma gravação e pede em português. O Claude monta um plano de edição, mostra para você aprovar e devolve o vídeo pronto:
 
 - corta pausas longas, "é..." e frases repetidas;
@@ -7,11 +9,25 @@ Uma skill para o [Claude Code](https://claude.com/claude-code). Você entrega um
 - sai em vertical (9:16) ou horizontal (16:9);
 - sem gravação, monta uma **apresentação em vídeo** a partir de um roteiro, fotos, prints, PDF, DXF ou KMZ.
 
-As imagens abaixo vêm de vídeos de exemplo, com um apresentador desenhado, voz do próprio Windows e uma rodovia fictícia.
+## O que já saiu daqui
 
-![Quatro quadros do vídeo de exemplo em 9:16](docs/img/exemplo-vertical.jpg)
+**Engenharia explicada em 3D.** Como se faz um túnel debaixo d'água, do canal até a pista:
 
-![Três quadros de uma apresentação de exemplo em 16:9](docs/img/exemplo-apresentacao.jpg)
+![Cinco cenas do vídeo do túnel: a ponte que não coube, o módulo por dentro, o módulo afundando, a junta entre módulos e a pista pronta](docs/img/tunel.webp)
+
+**Outras obras, no mesmo estilo.** Grua, freio de caminhão, sondagem, câmbio e escada de emergência:
+
+![Cinco cenas em 3D: a grua no poço do elevador, o freio a tambor por dentro, o ensaio SPT, o câmbio engrenado e a escada pressurizada](docs/img/obras.webp)
+
+**Falando para a câmera.** Legenda, telas e animações em volta de quem fala. Num destes vídeos, 13:54 de gravação viraram 5:56:
+
+![Cinco momentos de vídeos com o apresentador e animações em volta](docs/img/camera.webp)
+
+**Projeto na tela.** Gravação do Civil 3D e de outros programas, com zoom e legenda:
+
+![Três telas gravadas: um trevo de quatro folhas em 3D, o corredor de uma rodovia e um modelo do subsolo](docs/img/tela.webp)
+
+> **O visual não vem pronto.** Cada um destes foi pedido ao Claude, vídeo a vídeo, e as cenas 3D foram criadas sob medida. De fábrica, o estilo é escuro com verde neon. A partir daí, você pede o seu.
 
 ## Antes de instalar
 
@@ -31,7 +47,7 @@ Depois de instalar, **feche o PowerShell e abra de novo**.
 
 | Parte | Espaço |
 |---|---|
-| A skill | cerca de 15 MB |
+| A skill | cerca de 20 MB |
 | Bibliotecas do Python | 1,1 GB |
 | Modelo de transcrição `small` (baixado no primeiro uso) | 460 MB |
 | Peças HTML: HyperFrames e navegador de render (opcional) | 400 MB |
